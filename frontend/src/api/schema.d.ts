@@ -1497,6 +1497,7 @@ export interface operations {
                 stores?: string | null;
                 limit_per_store?: number;
                 bypass_cache?: boolean;
+                min_confidence?: number;
             };
             header?: never;
             path: {

@@ -29,6 +29,7 @@ async def get_live_offers_endpoint(
     ),
     limit_per_store: int = Query(default=5, ge=1, le=20),
     bypass_cache: bool = Query(default=False),
+    min_confidence: float = Query(default=0.55, ge=0.0, le=1.0),
     session: AsyncSession = Depends(get_db_session),  # noqa: B008
     service: LiveSearchService = Depends(get_live_search_service),  # noqa: B008
 ) -> LiveSearchResponse:
@@ -40,6 +41,7 @@ async def get_live_offers_endpoint(
         store_slugs=store_slugs,
         limit_per_store=limit_per_store,
         bypass_cache=bypass_cache,
+        min_confidence=min_confidence,
     )
 
 

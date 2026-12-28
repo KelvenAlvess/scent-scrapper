@@ -20,6 +20,8 @@ SINGLE_BRAND_STORES: dict[str, frozenset[str]] = {
     "natura": frozenset({"natura"}),
     "oboticario": frozenset({"o-boticario", "oboticario", "boticario"}),
     "granado": frozenset({"granado", "phebo"}),
+    "nuancielo": frozenset({"nuancielo"}),
+    "inthebox": frozenset({"in-the-box", "inthebox", "in-the-box-perfumes"}),
 }
 
 live_search_cache: TTLCache[list[RawOffer]] = TTLCache(
@@ -68,6 +70,7 @@ class LiveSearchService:
         store_slugs: list[str] | None = None,
         limit_per_store: int = 5,
         bypass_cache: bool = False,
+        min_confidence: float = 0.55,
     ) -> LiveSearchResponse:
         perfume = await session.scalar(
             select(Perfume)
@@ -89,7 +92,12 @@ class LiveSearchService:
                     detail="Variante não encontrada para este perfume.",
                 )
 
-        query_parts = [perfume.brand.name, perfume.name]
+        norm_brand_name = normalize_search_text(perfume.brand.name)
+        norm_perfume_name = normalize_search_text(perfume.name)
+        if norm_brand_name and norm_perfume_name.startswith(norm_brand_name):
+            query_parts = [perfume.name]
+        else:
+            query_parts = [perfume.brand.name, perfume.name]
         if perfume.concentration:
             query_parts.append(perfume.concentration)
         if selected_variant is not None:
@@ -163,6 +171,8 @@ class LiveSearchService:
                     ),
                     offer_store_slug=store.slug,
                 )
+                if confidence < min_confidence:
+                    continue
                 offers.append(
                     LiveOfferRead(
                         store_slug=store.slug,

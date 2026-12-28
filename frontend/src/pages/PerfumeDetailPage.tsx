@@ -8,6 +8,7 @@ import { extractApiError, type CollectionStatus } from "@/api/helpers";
 import { LinkListingModal } from "@/components/perfume/LinkListingModal";
 import { OffersSection } from "@/components/perfume/OffersSection";
 import { PriceHistoryChart } from "@/components/perfume/PriceHistoryChart";
+import { SimilarPerfumesCarousel } from "@/components/perfume/SimilarPerfumesCarousel";
 import { WatchlistModal } from "@/components/perfume/WatchlistModal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,7 +22,6 @@ import {
   formatCurrencyCents,
   formatGender,
   formatPackagingType,
-  formatPercentDelta,
   formatRelationType,
 } from "@/lib/format";
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
@@ -109,7 +109,7 @@ export function PerfumeDetailPage() {
       const { data, error } = await apiClient.GET("/api/perfumes/{perfume_id}/similar", {
         params: {
           path: { perfume_id: id ?? "" },
-          query: { limit: 6 },
+          query: { limit: 12 },
         },
       });
       if (error || !data) {
@@ -535,88 +535,12 @@ export function PerfumeDetailPage() {
         </>
       ) : null}
 
-      {/* Similar Perfumes (pgvector) */}
-      <section className="space-y-4 border-t border-border pt-8">
-        <div className="space-y-1">
-          <h2 className="text-lg font-bold tracking-tight">Perfumes Similares</h2>
-          <p className="text-sm text-muted-foreground">
-            Alternativas olfativas calculadas por similaridade vetorial (pgvector), incluindo
-            contratipos mais acessíveis quando disponíveis.
-          </p>
-        </div>
-
-        {similarQuery.isLoading ? (
-          <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 3 }).map((_, index) => (
-              <div key={index} className="h-44 animate-pulse bg-secondary" />
-            ))}
-          </div>
-        ) : similarQuery.isError ? (
-          <StatusBanner tone="error">{(similarQuery.error as Error).message}</StatusBanner>
-        ) : !similarQuery.data || (similarQuery.data.items ?? []).length === 0 ? (
-          <p className="rounded-sm border border-border bg-secondary p-4 text-sm text-muted-foreground">
-            Nenhum perfume similar encontrado ainda.
-          </p>
-        ) : (
-          <ul className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {(similarQuery.data.items ?? []).map((item) => (
-              <li key={item.perfume_id} className="flex flex-col justify-between bg-card p-4">
-                <div className="space-y-2">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                        {item.brand_name}
-                      </p>
-                      <h3 className="text-base font-bold leading-snug">
-                        <Link
-                          to={`/perfumes/${item.perfume_id}`}
-                          className="hover:text-primary hover:underline"
-                        >
-                          {item.name}
-                        </Link>
-                      </h3>
-                    </div>
-                    <Badge variant="outline" className="tabular-nums shrink-0">
-                      {Math.round(item.similarity_score * 100)}% similar
-                    </Badge>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1">
-                    {item.is_clone_alternative ? (
-                      <Badge variant="default">Contratipo</Badge>
-                    ) : null}
-                    {item.is_all_time_low ? (
-                      <Badge variant="success">Mínima histórica</Badge>
-                    ) : null}
-                    {item.concentration ? (
-                      <Badge variant="secondary">{item.concentration}</Badge>
-                    ) : null}
-                  </div>
-
-                  {(item.reasons ?? []).length > 0 ? (
-                    <ul className="space-y-0.5 text-xs text-muted-foreground">
-                      {(item.reasons ?? []).slice(0, 2).map((reason) => (
-                        <li key={reason}>• {reason}</li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-
-                <div className="mt-4 flex items-baseline justify-between border-t border-border pt-3">
-                  <span className="tabular-nums text-base font-bold text-foreground">
-                    {formatCurrencyCents(item.best_price_cash_cents)}
-                  </span>
-                  {item.delta_vs_avg_90d_pct !== null && item.delta_vs_avg_90d_pct !== undefined ? (
-                    <span className="tabular-nums text-xs font-medium text-emerald-700">
-                      {formatPercentDelta(item.delta_vs_avg_90d_pct)} vs. 90d
-                    </span>
-                  ) : null}
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      {/* Similar Perfumes Carousel (pgvector) */}
+      <SimilarPerfumesCarousel
+        items={similarQuery.data?.items ?? []}
+        isLoading={similarQuery.isLoading}
+        errorMessage={similarQuery.isError ? (similarQuery.error as Error).message : null}
+      />
 
       {/* New Variant Dialog */}
       <Dialog

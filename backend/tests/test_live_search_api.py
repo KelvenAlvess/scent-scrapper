@@ -55,8 +55,9 @@ async def test_live_offers_aggregates_with_graceful_degradation_and_cache(
     )
     assert resp1.status_code == 200
     data1 = resp1.json()
-    assert len(data1["offers"]) == 2
+    assert len(data1["offers"]) == 1
     assert data1["offers"][0]["store_slug"] == "mercadolivre"
+    assert data1["offers"][0]["raw_title"] == "Dior Sauvage Eau de Parfum 100ml Original"
     assert data1["offers"][0]["from_cache"] is False
     assert data1["offers"][0]["match_confidence"] >= 0.85
     assert len(data1["store_errors"]) == 1
@@ -73,6 +74,18 @@ async def test_live_offers_aggregates_with_graceful_degradation_and_cache(
     data2 = resp2.json()
     assert data2["offers"][0]["from_cache"] is True
     assert ml_route.call_count == 1
+
+    # With min_confidence=0, raw mismatched results (EDT 60ml) are still visible if requested.
+    resp_unfiltered = await client.get(
+        f"/api/perfumes/{sauvage.id}/live-offers",
+        params={
+            "variant_id": str(variant_100.id),
+            "stores": "mercadolivre",
+            "min_confidence": 0,
+        },
+    )
+    assert resp_unfiltered.status_code == 200
+    assert len(resp_unfiltered.json()["offers"]) == 2
 
 
 @respx.mock
@@ -173,8 +186,42 @@ async def test_live_offers_skips_unrelated_single_brand_stores(
     assert resp.status_code == 200
     assert ml_route.call_count == 1
     assert amz_route.call_count == 1
-    assert nuancielo_route.call_count >= 1
-    assert itb_route.call_count >= 1
+    assert nuancielo_route.call_count == 0
+    assert itb_route.call_count == 0
     assert natura_route.call_count == 0
     assert boti_route.call_count == 0
     assert granado_route.call_count == 0
+
+
+@respx.mock
+async def test_live_offers_filters_low_confidence_marketplace_items(
+    client: AsyncClient,
+    db_session: AsyncSession,
+) -> None:
+    await seed_stores(db_session)
+    await seed_br_catalog(db_session)
+
+    sauvage = await db_session.scalar(select(Perfume).where(Perfume.slug == "dior-sauvage-edp"))
+    assert sauvage is not None
+
+    payload = {
+        "results": [
+            {
+                "id": "MLB1111111111",
+                "title": "Creme Hidratante Corporal Baunilha 200ml",
+                "price": 49.9,
+                "available_quantity": 10,
+                "permalink": "https://produto.mercadolivre.com.br/MLB-1111111111-creme-_JM",
+            }
+        ]
+    }
+    respx.get("https://api.mercadolibre.com/sites/MLB/search").mock(
+        return_value=httpx.Response(200, json=payload)
+    )
+
+    resp = await client.get(
+        f"/api/perfumes/{sauvage.id}/live-offers",
+        params={"stores": "mercadolivre"},
+    )
+    assert resp.status_code == 200
+    assert resp.json()["offers"] == []

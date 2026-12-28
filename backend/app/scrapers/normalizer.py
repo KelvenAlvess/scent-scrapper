@@ -218,7 +218,12 @@ def score_offer_match(
     offer_store_slug: str | None = None,
 ) -> float:
     norm_offer = normalize_search_text(raw_title)
-    norm_target = normalize_search_text(brand_name, perfume_name)
+    norm_brand_text = normalize_search_text(brand_name)
+    norm_perfume_text = normalize_search_text(perfume_name)
+    if norm_brand_text and norm_perfume_text.startswith(norm_brand_text):
+        norm_target = norm_perfume_text
+    else:
+        norm_target = normalize_search_text(brand_name, perfume_name)
     if not norm_offer or not norm_target:
         return 0.0
 

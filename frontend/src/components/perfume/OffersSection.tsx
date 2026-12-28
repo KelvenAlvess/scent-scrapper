@@ -358,8 +358,9 @@ export function OffersSection({
 
           {sortedLiveOffers.length === 0 ? (
             <div className="rounded-sm border border-border bg-secondary p-6 text-sm text-muted-foreground">
-              Nenhuma oferta compatível foi retornada pelas lojas para esta busca. Você pode
-              vincular uma URL manualmente acima.
+              Nenhuma oferta exata compatível com este produto/variante foi retornada pelas lojas.
+              Você pode vincular uma URL manualmente acima ou explorar alternativas no carrossel de{" "}
+              <strong>Perfumes Similares</strong> logo abaixo.
             </div>
           ) : (
             <div
