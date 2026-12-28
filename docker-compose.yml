@@ -81,6 +81,9 @@ services:
       SCHEDULER_INTERVAL_MINUTES: ${SCHEDULER_INTERVAL_MINUTES:-360}
       MERCADOLIVRE_ACCESS_TOKEN: ${MERCADOLIVRE_ACCESS_TOKEN:-}
       FRONTEND_DIST_DIR: /app/frontend/dist
+      FASTEMBED_CACHE_PATH: /app/data/cache/fastembed
+    volumes:
+      - fastembed_cache:/app/data/cache/fastembed
     healthcheck:
       test:
         [
@@ -149,3 +152,4 @@ services:
 volumes:
   postgres_data:
   rabbitmq_data:
+  fastembed_cache:

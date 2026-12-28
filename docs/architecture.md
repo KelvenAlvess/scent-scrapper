@@ -116,7 +116,7 @@ O worker de push implementa uma interface `PushProvider` desacoplada, adotando *
 Para oferecer recomendações personalizadas mesmo com um único usuário (sem Big Data), o motor combina **busca vetorial no próprio PostgreSQL** com **re-ranking por oportunidade de preço**:
 
 1. **Embeddings Olfativos e Semânticos (`pgvector` + `fastembed`):**
-   * Cada perfume do catálogo recebe um vetor `olfactory_embedding VECTOR(384)` gerado offline na ingestão a partir de sua ficha estruturada (marca, família, acordes principais, notas de fundo/coração/topo e concentração), usando um modelo ONNX leve multilíngue PT/EN via `fastembed` (ex.: `intfloat/multilingual-e5-small`, rodando em CPU sem dependência de PyTorch ou GPU).
+   * Cada perfume do catálogo recebe um vetor `olfactory_embedding VECTOR(384)` gerado offline na ingestão a partir de sua ficha estruturada (marca, família, acordes principais, notas de fundo/coração/topo e concentração), usando um modelo ONNX leve multilíngue PT/EN via `fastembed` (`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, rodando em CPU sem dependência de PyTorch ou GPU).
    * Indexado com **HNSW** (distância de cosseno) no PostgreSQL (`pgvector/pgvector:pg16`), permitindo:
      * **"Perfumes parecidos com X"** (incluindo alternativas mais baratas e contratipos).
      * **Perfil Olfativo Pessoal:** cálculo de um vetor-perfil ponderado a partir de `user_perfumes` (peso positivo para perfumes amados/possuídos e peso negativo para os marcados como "não gostei").

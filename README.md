@@ -2,7 +2,7 @@
 
 Buscador de preços de perfumes com foco em **histórico de preços ao longo do tempo**, comparação entre lojas e alertas automáticos de queda de preço.
 
-> **Status do projeto:** Etapas 1 a 4 concluídas (Docker fullstack, banco PostgreSQL+pgvector, seeds, API do catálogo, 7 conectores de loja, busca sob demanda, watchlist/histórico e mensageria RabbitMQ com alertas por e-mail + `ntfy`).
+> **Status do projeto:** Etapas 1 a 5 concluídas (Docker fullstack, PostgreSQL+pgvector, seeds, 7 conectores de loja, busca sob demanda, watchlist/RabbitMQ com e-mail + `ntfy` e motor de recomendações com `fastembed` + re-ranking de preço).
 
 ## Como Rodar Localmente
 
@@ -27,13 +27,14 @@ Na inicialização, o container `app` aplica automaticamente as migrações Alem
    docker compose up -d db rabbitmq mailpit
    ```
 
-2. **Subir o backend (FastAPI), aplicar migrações e popular o catálogo:**
+2. **Subir o backend (FastAPI), aplicar migrações, popular o catálogo e gerar embeddings:**
    ```bash
    cd backend
    uv sync
    uv run alembic upgrade head
    uv run python -X utf8 -m app.seeds.cli all
    uv run python -X utf8 -m app.seeds.cli fragrantica --csv ../data/seeds/sample_fragrantica.csv
+   uv run python -X utf8 -m app.recommendations.cli generate-embeddings
    uv run uvicorn app.main:app --reload
    ```
    - Swagger UI: http://127.0.0.1:8000/docs
@@ -80,7 +81,7 @@ Para detalhes completos de arquitetura, topologia de filas, estratégia de conec
 3. [x] Schema inicial (Alembic) + scripts de seed do catálogo (dataset Fragrantica + marcas BR/contratipos) + API de busca fuzzy
 4. [x] Pipeline de normalização de variantes + conectores das 7 lojas com testes em fixtures + busca sob demanda (`live-offers` e `/api/listings`)
 5. [x] Watchlist, histórico de preços e workers RabbitMQ (scheduler, coleta periódica com DLQ e alertas por e-mail/Mailpit + `ntfy`)
-6. [ ] Motor de recomendações (`pgvector` + embeddings + perfil olfativo + re-ranking de preço)
+6. [x] Motor de recomendações (`pgvector` + embeddings `fastembed` + perfil olfativo + re-ranking de preço)
 7. [ ] Interface React (busca, detalhe com gráfico Recharts de histórico, watchlist, recomendações e preferências de alertas)
 
 ## Licença
