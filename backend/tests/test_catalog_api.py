@@ -34,6 +34,20 @@ async def test_fuzzy_search_handles_typo_and_accents(
     assert accent_data["total"] >= 4
     assert all(item["brand"]["name"] == "O Boticário" for item in accent_data["items"])
 
+    exact_blend_resp = await client.get("/api/perfumes/search", params={"q": "the blend bourbon"})
+    assert exact_blend_resp.status_code == 200
+    assert any(
+        item["brand"]["name"] == "O Boticário" and item["name"] == "The Blend Bourbon"
+        for item in exact_blend_resp.json()["items"]
+    )
+
+    multi_token_resp = await client.get("/api/perfumes/search", params={"q": "boticario bourbon"})
+    assert multi_token_resp.status_code == 200
+    assert any(
+        item["brand"]["name"] == "O Boticário" and item["name"] == "The Blend Bourbon"
+        for item in multi_token_resp.json()["items"]
+    )
+
 
 async def test_search_filters_by_note_brand_concentration_and_gender(
     client: AsyncClient,

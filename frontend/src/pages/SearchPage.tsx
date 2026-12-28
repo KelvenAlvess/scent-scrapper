@@ -1,10 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Plus, Search, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 
 import { apiClient } from "@/api/client";
 import { extractApiError } from "@/api/helpers";
+import { CreatePerfumeModal } from "@/components/perfume/CreatePerfumeModal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,6 +21,7 @@ const CONCENTRATIONS = ["EDT", "EDP", "Parfum", "Extrait", "Deo Colônia", "Col�
 export function SearchPage() {
   useDocumentTitle("Explorar Catálogo");
 
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const qParam = searchParams.get("q") ?? "";
   const brandParam = searchParams.get("brand") ?? "";
@@ -32,6 +34,7 @@ export function SearchPage() {
   const [debouncedQuery, setDebouncedQuery] = useState(qParam);
   const [noteInput, setNoteInput] = useState(noteParam);
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const [createModalOpen, setCreateModalOpen] = useState(false);
 
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const qInputId = useId();
@@ -165,14 +168,26 @@ export function SearchPage() {
 
   return (
     <div className="space-y-8">
-      <section className="space-y-2 border-b border-border pb-6">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          Catálogo de Perfumes e Histórico de Preços
-        </h1>
-        <p className="max-w-3xl text-sm text-muted-foreground sm:text-base">
-          Busque por nome, marca ou nota olfativa com correspondência fuzzy, compare preços à vista
-          entre lojas nacionais e marketplaces e acompanhe a evolução histórica de cada variante.
-        </p>
+      <section className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-2">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            Catálogo de Perfumes e Histórico de Preços
+          </h1>
+          <p className="max-w-3xl text-sm text-muted-foreground sm:text-base">
+            Busque por nome, marca ou nota olfativa com correspondência fuzzy, compare preços à vista
+            entre lojas nacionais e marketplaces e acompanhe a evolução histórica de cada variante.
+          </p>
+        </div>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => setCreateModalOpen(true)}
+          className="shrink-0 self-start sm:self-auto"
+        >
+          <Plus className="h-4 w-4" aria-hidden="true" />
+          <span>Cadastrar perfume</span>
+        </Button>
       </section>
 
       <search>
@@ -378,17 +393,17 @@ export function SearchPage() {
             <p className="mt-1 text-sm text-muted-foreground">
               Tente outro termo, remova algum filtro ou limpe a busca para explorar todo o catálogo.
             </p>
-            {hasFilters ? (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={handleClearFilters}
-                className="mt-4"
-              >
-                Limpar filtros
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              <Button type="button" size="sm" onClick={() => setCreateModalOpen(true)}>
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Cadastrar perfume</span>
               </Button>
-            ) : null}
+              {hasFilters ? (
+                <Button type="button" variant="outline" size="sm" onClick={handleClearFilters}>
+                  Limpar filtros
+                </Button>
+              ) : null}
+            </div>
           </div>
         ) : (
           <ul className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
@@ -503,6 +518,14 @@ export function SearchPage() {
           </nav>
         ) : null}
       </section>
+
+      <CreatePerfumeModal
+        open={createModalOpen}
+        onClose={() => setCreateModalOpen(false)}
+        brands={brandsQuery.data ?? []}
+        initialName={qParam || queryInput}
+        onCreated={(perfumeId) => navigate(`/perfumes/${perfumeId}`)}
+      />
     </div>
   );
 }

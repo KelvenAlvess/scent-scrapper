@@ -1,7 +1,7 @@
 import uuid
 
 from fastapi import HTTPException, status
-from sqlalchemy import asc, desc, func, or_, select, text
+from sqlalchemy import and_, asc, desc, func, or_, select, text
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -103,12 +103,14 @@ async def search_perfumes(
 
     if norm_q:
         sim_expr = func.similarity(Perfume.search_text, norm_q)
-        conditions.append(
-            or_(
-                Perfume.search_text.ilike(f"%{norm_q}%"),
-                sim_expr >= 0.2,
-            )
-        )
+        tokens = [token for token in norm_q.split() if token]
+        search_clauses = [
+            Perfume.search_text.ilike(f"%{norm_q}%"),
+            sim_expr >= 0.2,
+        ]
+        if len(tokens) >= 2:
+            search_clauses.append(and_(*[Perfume.search_text.ilike(f"%{tok}%") for tok in tokens]))
+        conditions.append(or_(*search_clauses))
     else:
         sim_expr = None
 

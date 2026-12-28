@@ -514,5 +514,271 @@
     "relations": [
       { "target_brand": "Dior", "target_name": "Sauvage", "target_concentration": "EDP", "type": "inspired_by" }
     ]
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "The Blend",
+    "concentration": "EDP",
+    "release_year": 2019,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Pimenta Preta", "Cravo", "Noz-moscada", "Canela", "Rum"],
+      "heart": ["Íris", "Lavanda", "Sálvia", "Vetiver"],
+      "base": ["Âmbar", "Sândalo", "Ládano", "Madeira Guaiac", "Cedro"]
+    },
+    "accords": ["warm spicy", "woody", "amber", "aromatic", "fresh spicy"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "The Blend Bourbon",
+    "concentration": "EDP",
+    "release_year": 2019,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Bergamota", "Toranja", "Pimenta Rosa", "Pimenta Preta"],
+      "heart": ["Cravo", "Noz-moscada", "Canela", "Zimbro", "Lavanda", "Notas Licorosas"],
+      "base": ["Baunilha Bourbon", "Âmbar", "Cedro", "Sândalo", "Madeira Guaiac", "Vetiver"]
+    },
+    "accords": ["warm spicy", "vanilla", "woody", "amber", "fresh spicy"],
+    "variants": [100],
+    "relations": [
+      { "target_brand": "O Boticário", "target_name": "The Blend", "target_concentration": "EDP", "type": "flanker_of" }
+    ]
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "The Blend Cardamom",
+    "concentration": "EDP",
+    "release_year": 2021,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Cardamomo", "Bergamota", "Limão", "Pimenta Preta"],
+      "heart": ["Sálvia", "Folha de Violeta", "Cravo", "Noz-moscada", "Canela"],
+      "base": ["Âmbar", "Cedro", "Patchouli", "Musgo", "Notas Amadeiradas"]
+    },
+    "accords": ["warm spicy", "aromatic", "fresh spicy", "woody", "amber"],
+    "variants": [100],
+    "relations": [
+      { "target_brand": "O Boticário", "target_name": "The Blend", "target_concentration": "EDP", "type": "flanker_of" }
+    ]
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Malbec Magnetic",
+    "concentration": "Deo Colônia",
+    "release_year": 2018,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Uva", "Maçã", "Pimenta Rosa", "Cardamomo", "Cipreste"],
+      "heart": ["Patchouli", "Cedro", "Sândalo", "Noz-moscada", "Junípero"],
+      "base": ["Âmbar", "Baunilha", "Fava Tonka", "Almíscar", "Palo Santo"]
+    },
+    "accords": ["fruity", "woody", "warm spicy", "amber", "sweet"],
+    "variants": [100],
+    "relations": [
+      { "target_brand": "O Boticário", "target_name": "Malbec", "target_concentration": "Deo Colônia", "type": "flanker_of" }
+    ]
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Malbec Bleu",
+    "concentration": "Deo Colônia",
+    "release_year": 2021,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Bergamota", "Gengibre", "Menta", "Limão"],
+      "heart": ["Lavanda", "Sálvia", "Patchouli", "Notas Aquáticas"],
+      "base": ["Sândalo", "Musgo de Carvalho", "Âmbar", "Almíscar"]
+    },
+    "accords": ["aromatic", "aquatic", "citrus", "woody", "fresh spicy"],
+    "variants": [100],
+    "relations": [
+      { "target_brand": "O Boticário", "target_name": "Malbec", "target_concentration": "Deo Colônia", "type": "flanker_of" }
+    ]
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Zaad Mondo",
+    "concentration": "EDP",
+    "release_year": 2017,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Maçã Verde", "Cardamomo", "Água de Zimbro", "Folha de Coentro"],
+      "heart": ["Lavanda", "Gerânio", "Cedro", "Folha de Violeta"],
+      "base": ["Vetiver", "Sândalo", "Fava Tonka", "Benjoim", "Patchouli"]
+    },
+    "accords": ["aromatic", "woody", "fresh spicy", "green", "fruity"],
+    "variants": [95],
+    "relations": [
+      { "target_brand": "O Boticário", "target_name": "Zaad", "target_concentration": "EDP", "type": "flanker_of" }
+    ]
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Egeo Bomb Black",
+    "concentration": "Deo Colônia",
+    "release_year": 2017,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Bergamota", "Limão", "Maçã", "Folha de Cedro"],
+      "heart": ["Couro", "Alcaçuz", "Cardamomo", "Menta"],
+      "base": ["Caramelo", "Baunilha", "Âmbar", "Patchouli", "Sândalo"]
+    },
+    "accords": ["sweet", "caramel", "leather", "vanilla", "warm spicy"],
+    "variants": [90],
+    "relations": []
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Botica 214 Dark Mint",
+    "concentration": "EDP",
+    "release_year": 2021,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Hortelã", "Bergamota", "Pera", "Toranja"],
+      "heart": ["Sálvia", "Lavanda", "Cedro", "Folha de Violeta"],
+      "base": ["Fava Tonka", "Cashmeran", "Âmbar", "Patchouli"]
+    },
+    "accords": ["aromatic", "green", "fresh spicy", "woody", "amber"],
+    "variants": [90],
+    "relations": []
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Quasar Classic",
+    "concentration": "Deo Colônia",
+    "release_year": 1990,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Bergamota", "Limão", "Tangerina"],
+      "heart": ["Lavanda", "Estragão", "Sálvia", "Gálbano"],
+      "base": ["Musgo de Carvalho", "Sândalo", "Cedro", "Almíscar", "Patchouli"]
+    },
+    "accords": ["citrus", "aromatic", "fresh spicy", "woody", "green"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Floratta Red",
+    "concentration": "Deo Colônia",
+    "release_year": 2019,
+    "gender": "feminine",
+    "notes": {
+      "top": ["Maçã Vermelha", "Laranja", "Frutas Vermelhas"],
+      "heart": ["Flor de Laranjeira", "Violeta", "Lótus", "Tuberosa"],
+      "base": ["Chocolate Amargo", "Âmbar", "Almíscar", "Sândalo", "Cedro"]
+    },
+    "accords": ["fruity", "sweet", "white floral", "chocolate", "amber"],
+    "variants": [75],
+    "relations": []
+  },
+  {
+    "brand": "Natura",
+    "country": "Brazil",
+    "name": "Essencial Elixir",
+    "concentration": "EDP",
+    "release_year": 2017,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Cardamomo", "Pimenta Preta", "Toranja", "Limão", "Zimbro"],
+      "heart": ["Couro", "Lavanda", "Gerânio", "Violeta"],
+      "base": ["Conhaque", "Baunilha", "Patchouli", "Sândalo", "Vetiver", "Benjoim"]
+    },
+    "accords": ["warm spicy", "leather", "woody", "vanilla", "amber"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "Natura",
+    "country": "Brazil",
+    "name": "Homem Tato",
+    "concentration": "EDP",
+    "release_year": 2021,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Pimenta Preta", "Cardamomo", "Açafrão", "Pataqueira"],
+      "heart": ["Íris", "Sândalo", "Patchouli", "Cashmeran"],
+      "base": ["Cumaru", "Couro", "Âmbar", "Almíscar"]
+    },
+    "accords": ["warm spicy", "woody", "powdery", "amber", "leather"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "Natura",
+    "country": "Brazil",
+    "name": "Homem Essence",
+    "concentration": "EDP",
+    "release_year": 2016,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Bergamota", "Gengibre", "Toranja", "Limão"],
+      "heart": ["Cardamomo", "Pimenta Preta", "Coentro", "Canela", "Violeta"],
+      "base": ["Cedro", "Patchouli", "Âmbar", "Madeira Guaiac", "Cashmeran", "Cacau"]
+    },
+    "accords": ["warm spicy", "woody", "citrus", "amber", "aromatic"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "Natura",
+    "country": "Brazil",
+    "name": "Kaiak Urbe",
+    "concentration": "Deo Colônia",
+    "release_year": 2012,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Bergamota", "Limão", "Hortelã", "Manjericão", "Notas Verdes"],
+      "heart": ["Lavanda", "Alecrim", "Gerânio", "Noz-moscada"],
+      "base": ["Cedro", "Sândalo", "Âmbar", "Almíscar", "Fava Tonka"]
+    },
+    "accords": ["aromatic", "fresh spicy", "green", "citrus", "woody"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "Natura",
+    "country": "Brazil",
+    "name": "Ilía Secreto",
+    "concentration": "EDP",
+    "release_year": 2018,
+    "gender": "feminine",
+    "notes": {
+      "top": ["Ameixa", "Uva", "Pera", "Tangerina"],
+      "heart": ["Jasmim", "Muguet", "Orquídea", "Frésia"],
+      "base": ["Fava Tonka", "Café", "Baunilha", "Sândalo", "Cedro", "Almíscar"]
+    },
+    "accords": ["fruity", "sweet", "vanilla", "white floral", "coffee"],
+    "variants": [50],
+    "relations": []
+  },
+  {
+    "brand": "Granado",
+    "country": "Brazil",
+    "name": "Esplendor",
+    "concentration": "EDP",
+    "release_year": 2022,
+    "gender": "unisex",
+    "notes": {
+      "top": ["Bergamota", "Laranja", "Canela"],
+      "heart": ["Íris", "Lírio-do-vale", "Sálvia"],
+      "base": ["Baunilha", "Âmbar", "Benjoim", "Fava Tonka", "Sândalo"]
+    },
+    "accords": ["amber", "vanilla", "sweet", "warm spicy", "powdery"],
+    "variants": [75],
+    "relations": []
   }
 ]
