@@ -1,0 +1,153 @@
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: scent-scrapper-db
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-scent}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_postgres_password}
+      POSTGRES_DB: ${POSTGRES_DB:-scent_scrapper}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-scent} -d ${POSTGRES_DB:-scent_scrapper}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: scent-scrapper-rabbitmq
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-scent}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-change_me_rabbitmq_password}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    image: scent-scrapper:prod
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: scent-scrapper-app
+    restart: unless-stopped
+    logging: *default-logging
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    ports:
+      - "${APP_BIND_HOST:-127.0.0.1}:${APP_PORT:-8000}:8000"
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_PORT: "8000"
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-scent}:${POSTGRES_PASSWORD:-change_me_postgres_password}@db:5432/${POSTGRES_DB:-scent_scrapper}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-scent}:${RABBITMQ_PASSWORD:-change_me_rabbitmq_password}@rabbitmq:5672/
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_USE_TLS: ${SMTP_USE_TLS:-true}
+      SMTP_FROM: ${SMTP_FROM:-alerts@example.com}
+      ALERT_EMAIL_TO: ${ALERT_EMAIL_TO:-you@example.com}
+      NTFY_BASE_URL: ${NTFY_BASE_URL:-https://ntfy.sh}
+      NTFY_TOPIC: ${NTFY_TOPIC:-scent-scrapper-prod-alerts}
+      NTFY_TOKEN: ${NTFY_TOKEN:-}
+      ALERT_COOLDOWN_HOURS: ${ALERT_COOLDOWN_HOURS:-24}
+      SCHEDULER_INTERVAL_MINUTES: ${SCHEDULER_INTERVAL_MINUTES:-360}
+      MERCADOLIVRE_ACCESS_TOKEN: ${MERCADOLIVRE_ACCESS_TOKEN:-}
+      EMBEDDING_MODEL_NAME: ${EMBEDDING_MODEL_NAME:-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-384}
+      FRONTEND_DIST_DIR: /app/frontend/dist
+      FASTEMBED_CACHE_PATH: /app/data/cache/fastembed
+    volumes:
+      - fastembed_cache:/app/data/cache/fastembed
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)",
+        ]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+
+  worker:
+    image: scent-scrapper:prod
+    container_name: scent-scrapper-worker
+    restart: unless-stopped
+    logging: *default-logging
+    command: ["python", "-X", "utf8", "-m", "app.workers.app"]
+    healthcheck:
+      disable: true
+    depends_on:
+      app:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-scent}:${POSTGRES_PASSWORD:-change_me_postgres_password}@db:5432/${POSTGRES_DB:-scent_scrapper}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-scent}:${RABBITMQ_PASSWORD:-change_me_rabbitmq_password}@rabbitmq:5672/
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_USE_TLS: ${SMTP_USE_TLS:-true}
+      SMTP_FROM: ${SMTP_FROM:-alerts@example.com}
+      ALERT_EMAIL_TO: ${ALERT_EMAIL_TO:-you@example.com}
+      NTFY_BASE_URL: ${NTFY_BASE_URL:-https://ntfy.sh}
+      NTFY_TOPIC: ${NTFY_TOPIC:-scent-scrapper-prod-alerts}
+      NTFY_TOKEN: ${NTFY_TOKEN:-}
+      ALERT_COOLDOWN_HOURS: ${ALERT_COOLDOWN_HOURS:-24}
+      MERCADOLIVRE_ACCESS_TOKEN: ${MERCADOLIVRE_ACCESS_TOKEN:-}
+
+  scheduler:
+    image: scent-scrapper:prod
+    container_name: scent-scrapper-scheduler
+    restart: unless-stopped
+    logging: *default-logging
+    command: ["python", "-X", "utf8", "-m", "app.scheduler"]
+    healthcheck:
+      disable: true
+    depends_on:
+      app:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-scent}:${POSTGRES_PASSWORD:-change_me_postgres_password}@db:5432/${POSTGRES_DB:-scent_scrapper}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-scent}:${RABBITMQ_PASSWORD:-change_me_rabbitmq_password}@rabbitmq:5672/
+      SCHEDULER_INTERVAL_MINUTES: ${SCHEDULER_INTERVAL_MINUTES:-360}
+
+volumes:
+  postgres_data:
+  rabbitmq_data:
+  fastembed_cache:
