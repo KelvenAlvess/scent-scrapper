@@ -28,10 +28,13 @@ Na inicialização, o container `app` aplica automaticamente as migrações Alem
 - RabbitMQ Management UI: http://localhost:15672
 - Mailpit Web UI (e-mails de teste): http://localhost:8025
 
-Para gerar os embeddings iniciais no banco do Docker:
+Para sincronizar catálogos abertos (In The Box e Nuancielo) com preços iniciais e gerar embeddings no Docker:
 ```bash
+docker compose exec app python -X utf8 -m app.seeds.cli sync-store --store all
 docker compose exec app python -X utf8 -m app.recommendations.cli generate-embeddings
 ```
+
+Para importar um feed de afiliados (CSV/XML com EAN/GTIN, estilo Awin/Lomadee/Google Shopping) ou o dataset do Kaggle Fragrantica, veja [data/seeds/README.md](data/seeds/README.md).
 
 ### Opção 2 — Modo Desenvolvimento (Hot Reload)
 

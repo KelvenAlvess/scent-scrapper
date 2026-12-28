@@ -1,25 +1,49 @@
 # Seeds do Catálogo — Scent Scrapper
 
-Este diretório contém os arquivos e instruções para popular o catálogo inicial do banco PostgreSQL de forma idempotente.
+Este diretório contém os arquivos e instruções para popular o catálogo do banco PostgreSQL de forma idempotente.
 
 ## 1. Lojas prioritárias + Catálogo brasileiro/contratipos
 
-Já versionado em `data/seeds/br_catalog.json` (importados referência, Natura, O Boticário, Granado, Nuancielo e In The Box com relações `inspired_by` e `flanker_of`).
+Já versionado em `data/seeds/br_catalog.json` (importados referência, Natura, O Boticário incluindo *The Blend Bourbon*, Granado, Nuancielo e In The Box com relações `inspired_by` e `flanker_of`).
 
 ```bash
 cd backend
 uv run python -X utf8 -m app.seeds.cli all
 ```
 
-Comandos individuais:
-- `uv run python -X utf8 -m app.seeds.cli stores`
-- `uv run python -X utf8 -m app.seeds.cli br`
+## 2. Sincronizador de Catálogos Abertos (perfumes + preços reais)
 
-## 2. Dataset completo do Fragrantica (Kaggle)
+Sincroniza automaticamente catálogos públicos paginados da **In The Box** (Shopify `/products.json`) e **Nuancielo** (`/produtos?page=N`), cadastrando perfumes, variantes, anúncios vinculados e snapshots iniciais de preço:
 
-1. Baixe um dataset CSV do Fragrantica no Kaggle (por exemplo, `fra_cleaned.csv` ou similar com colunas `Perfume`, `Brand`, `Country`, `Gender`, `Year`, `Top`, `Middle`, `Base`, `mainaccord1..5`).
+```bash
+cd backend
+uv run python -X utf8 -m app.seeds.cli sync-store --store all
+```
+
+Via Docker:
+```bash
+docker compose exec app python -X utf8 -m app.seeds.cli sync-store --store all
+docker compose exec app python -X utf8 -m app.recommendations.cli generate-embeddings
+```
+
+## 3. Importador de Feeds de Afiliados (CSV / XML com EAN/GTIN)
+
+Suporta feeds no formato Awin, Lomadee, Rakuten e Google Shopping (`.csv`, `.tsv` e `.xml`), realizando matching em 3 níveis: (1) `ean_gtin` exato, (2) marca + similaridade fuzzy + volume/apresentação e (3) criação opcional com `--create-missing`:
+
+```bash
+cd backend
+uv run python -X utf8 -m app.seeds.cli import-feed \
+  --file ../data/seeds/sample_affiliate_feed.csv \
+  --store epocacosmeticos \
+  --store-name "Época Cosméticos" \
+  --store-url "https://www.epocacosmeticos.com.br"
+```
+
+## 4. Dataset completo do Fragrantica (Kaggle)
+
+1. Baixe um dataset CSV do Fragrantica no Kaggle (por exemplo, `fra_cleaned.csv`, ~24k+ perfumes).
 2. Salve o arquivo em `data/raw/` (diretório ignorado pelo Git).
-3. Execute o importador em lotes:
+3. Execute o importador em lotes (cria automaticamente uma variante padrão de `100 ml` para perfumes sem variante; use `--no-default-variant` ou `--default-volume-ml` para personalizar):
 
 ```bash
 cd backend
@@ -33,4 +57,4 @@ cd backend
 uv run python -X utf8 -m app.seeds.cli fragrantica --csv ../data/seeds/sample_fragrantica.csv
 ```
 
-> Todos os comandos são **idempotentes** (usam `ON CONFLICT ... DO UPDATE`), podendo ser reexecutados com segurança sem duplicar registros.
+> Todos os comandos são **idempotentes** (snapshots duplicados dentro de 12h com mesmo preço e estoque não são inseridos novamente).

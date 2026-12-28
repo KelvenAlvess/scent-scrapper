@@ -8,7 +8,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.text import normalize_search_text, slugify
-from app.models.catalog import Brand, Perfume
+from app.models.catalog import Brand, Perfume, PerfumeVariant
 from app.seeds.br_catalog import build_perfume_slug
 
 _CONCENTRATION_PATTERNS: list[tuple[re.Pattern[str], str]] = [
@@ -80,7 +80,10 @@ def _parse_gender(value: str) -> str | None:
 async def _flush_batch(
     session: AsyncSession,
     batch_rows: list[dict[str, Any]],
-) -> tuple[int, int]:
+    *,
+    create_default_variant: bool = True,
+    default_volume_ml: int = 100,
+) -> tuple[int, int, int]:
     brands_map: dict[str, dict[str, str | None]] = {}
     for row in batch_rows:
         brands_map[row["brand_slug"]] = {
@@ -133,7 +136,40 @@ async def _flush_batch(
     )
     await session.execute(perf_stmt)
     await session.flush()
-    return len(brands_map), len(perfumes_by_slug)
+
+    variants_created = 0
+    if create_default_variant and perfumes_by_slug:
+        slugs = list(perfumes_by_slug.keys())
+        perf_ids = list(
+            (await session.scalars(select(Perfume.id).where(Perfume.slug.in_(slugs)))).all()
+        )
+        existing_var_pids = set(
+            (
+                await session.scalars(
+                    select(PerfumeVariant.perfume_id)
+                    .where(PerfumeVariant.perfume_id.in_(perf_ids))
+                    .distinct()
+                )
+            ).all()
+        )
+        missing_variants = [
+            {
+                "perfume_id": pid,
+                "volume_ml": default_volume_ml,
+                "packaging_type": "regular",
+            }
+            for pid in perf_ids
+            if pid not in existing_var_pids
+        ]
+        if missing_variants:
+            var_stmt = insert(PerfumeVariant).values(missing_variants).on_conflict_do_nothing(
+                index_elements=["perfume_id", "volume_ml", "packaging_type"]
+            )
+            await session.execute(var_stmt)
+            await session.flush()
+            variants_created = len(missing_variants)
+
+    return len(brands_map), len(perfumes_by_slug), variants_created
 
 
 async def import_fragrantica_csv(
@@ -141,9 +177,13 @@ async def import_fragrantica_csv(
     csv_path: Path,
     batch_size: int = 500,
     limit: int | None = None,
+    *,
+    create_default_variant: bool = True,
+    default_volume_ml: int = 100,
 ) -> dict[str, int]:
     total_brands = 0
     total_perfumes = 0
+    total_variants = 0
     skipped = 0
     batch: list[dict[str, Any]] = []
 
@@ -204,18 +244,31 @@ async def import_fragrantica_csv(
             )
 
             if len(batch) >= batch_size:
-                b_cnt, p_cnt = await _flush_batch(session, batch)
+                b_cnt, p_cnt, v_cnt = await _flush_batch(
+                    session,
+                    batch,
+                    create_default_variant=create_default_variant,
+                    default_volume_ml=default_volume_ml,
+                )
                 total_brands += b_cnt
                 total_perfumes += p_cnt
+                total_variants += v_cnt
                 batch.clear()
 
     if batch:
-        b_cnt, p_cnt = await _flush_batch(session, batch)
+        b_cnt, p_cnt, v_cnt = await _flush_batch(
+            session,
+            batch,
+            create_default_variant=create_default_variant,
+            default_volume_ml=default_volume_ml,
+        )
         total_brands += b_cnt
         total_perfumes += p_cnt
+        total_variants += v_cnt
 
     return {
         "brands_touched": total_brands,
         "perfumes_upserted": total_perfumes,
+        "variants_created": total_variants,
         "skipped": skipped,
     }

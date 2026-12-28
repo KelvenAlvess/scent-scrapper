@@ -57,6 +57,7 @@ async def test_seed_br_catalog_is_idempotent(db_session: AsyncSession) -> None:
 async def test_import_fragrantica_csv_is_idempotent(db_session: AsyncSession) -> None:
     stats_first = await import_fragrantica_csv(db_session, SAMPLE_CSV, batch_size=2)
     assert stats_first["perfumes_upserted"] == 6
+    assert stats_first["variants_created"] == 6
     assert stats_first["skipped"] == 0
 
     perfumes_count = await db_session.scalar(
@@ -66,6 +67,7 @@ async def test_import_fragrantica_csv_is_idempotent(db_session: AsyncSession) ->
 
     stats_second = await import_fragrantica_csv(db_session, SAMPLE_CSV, batch_size=2)
     assert stats_second["perfumes_upserted"] == 6
+    assert stats_second["variants_created"] == 0
     perfumes_count_after = await db_session.scalar(
         select(func.count(Perfume.id)).where(Perfume.source == "fragrantica_csv")
     )
@@ -79,3 +81,10 @@ async def test_import_fragrantica_csv_is_idempotent(db_session: AsyncSession) ->
     assert oud_wood.release_year == 2007
     assert "Agarwood" in oud_wood.notes["heart"]
     assert "oud" in oud_wood.accords
+
+    default_variant = await db_session.scalar(
+        select(PerfumeVariant).where(PerfumeVariant.perfume_id == oud_wood.id)
+    )
+    assert default_variant is not None
+    assert default_variant.volume_ml == 100
+    assert default_variant.packaging_type == "regular"
