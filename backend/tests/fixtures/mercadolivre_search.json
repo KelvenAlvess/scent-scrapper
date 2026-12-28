@@ -1,0 +1,25 @@
+{
+  "results": [
+    {
+      "id": "MLB1234567890",
+      "title": "Dior Sauvage Eau de Parfum 100ml Original",
+      "price": 629.9,
+      "available_quantity": 5,
+      "permalink": "https://produto.mercadolivre.com.br/MLB-1234567890-dior-sauvage-edp-100ml-_JM",
+      "thumbnail": "https://http2.mlstatic.com/D_sauvage.jpg",
+      "installments": {
+        "quantity": 10,
+        "amount": 67.99
+      }
+    },
+    {
+      "id": "MLB9988776655",
+      "title": "Dior Sauvage EDT 60ml Lacrado",
+      "price": 499.0,
+      "available_quantity": 0,
+      "permalink": "https://produto.mercadolivre.com.br/MLB-9988776655-dior-sauvage-edt-60ml-_JM",
+      "thumbnail": null,
+      "installments": null
+    }
+  ]
+}
