@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.router import api_router
 from app.core.config import get_settings
+from app.core.database import dispose_engine
 from app.core.logging import configure_logging
 
 logger = structlog.get_logger(__name__)
@@ -26,6 +27,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         env=settings.app_env,
     )
     yield
+    await dispose_engine()
     logger.info("application_shutdown")
 
 
