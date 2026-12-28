@@ -1,0 +1,27 @@
+[
+  {
+    "productId": "75309",
+    "productName": "Malbec Desodorante Colônia 100ml",
+    "link": "https://www.boticario.com.br/malbec-desodorante-colonia-100ml/",
+    "items": [
+      {
+        "itemId": "B75309",
+        "nameComplete": "Malbec Desodorante Colônia 100ml",
+        "images": [
+          { "imageUrl": "https://cdn.boticario.com.br/malbec.jpg" }
+        ],
+        "sellers": [
+          {
+            "commertialOffer": {
+              "Price": 189.9,
+              "AvailableQuantity": 12,
+              "Installments": [
+                { "NumberOfInstallments": 10, "TotalValuePlusInterestRate": 209.9 }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

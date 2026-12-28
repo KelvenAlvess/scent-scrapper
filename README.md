@@ -2,17 +2,30 @@
 
 Buscador de preços de perfumes com foco em **histórico de preços ao longo do tempo**, comparação entre lojas e alertas automáticos de queda de preço.
 
-> **Status do projeto:** Etapas 1 e 2 concluídas (infraestrutura Docker, schema PostgreSQL+pgvector com Alembic, seeds de lojas/BR/Fragrantica e API de busca fuzzy do catálogo).
+> **Status do projeto:** Etapas 1, 2 e 3 concluídas (Docker, schema PostgreSQL+pgvector, seeds, API do catálogo, normalizador de variantes, 7 conectores de loja e busca sob demanda).
 
 ## Como Rodar Localmente
 
-1. **Subir serviços de infraestrutura (PostgreSQL + pgvector, RabbitMQ e Mailpit):**
+### Opção 1 — Tudo via Docker Compose (Front + Back + Infra)
+
+```bash
+cp .env.example .env
+docker compose up -d --build
+```
+
+Na inicialização, o container `app` aplica automaticamente as migrações Alembic, executa o seed idempotente (lojas + catálogo BR/contratipos) e serve a API e o frontend React compilado na mesma origem:
+- Aplicação completa (Frontend + API): http://localhost:8000
+- Swagger UI: http://localhost:8000/docs
+- RabbitMQ Management UI: http://localhost:15672
+- Mailpit Web UI (e-mails de teste): http://localhost:8025
+
+### Opção 2 — Modo Desenvolvimento (Hot Reload)
+
+1. **Subir apenas serviços de infraestrutura (PostgreSQL + pgvector, RabbitMQ e Mailpit):**
    ```bash
    cp .env.example .env
-   docker compose up -d
+   docker compose up -d db rabbitmq mailpit
    ```
-   - RabbitMQ Management UI: http://localhost:15672
-   - Mailpit Web UI (e-mails de teste): http://localhost:8025
 
 2. **Subir o backend (FastAPI), aplicar migrações e popular o catálogo:**
    ```bash
@@ -65,7 +78,7 @@ Para detalhes completos de arquitetura, topologia de filas, estratégia de conec
 1. [x] Definição da stack, arquitetura e modelagem de dados (`docs/architecture.md`)
 2. [x] Scaffold do monorepo (`backend/`, `frontend/`, `docker-compose.yml` com PostgreSQL + pgvector + RabbitMQ + Mailpit)
 3. [x] Schema inicial (Alembic) + scripts de seed do catálogo (dataset Fragrantica + marcas BR/contratipos) + API de busca fuzzy
-4. [ ] Pipeline de normalização de variantes + primeiros conectores de lojas com testes em fixtures
+4. [x] Pipeline de normalização de variantes + conectores das 7 lojas com testes em fixtures + busca sob demanda (`live-offers` e `/api/listings`)
 5. [ ] Workers RabbitMQ (coleta da watchlist + alertas por e-mail e push)
 6. [ ] Motor de recomendações (`pgvector` + embeddings + perfil olfativo + re-ranking de preço)
 7. [ ] Interface React (busca, detalhe com gráfico Recharts de histórico, watchlist, recomendações e preferências de alertas)
