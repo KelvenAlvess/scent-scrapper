@@ -16,6 +16,12 @@ from app.scrapers.normalizer import score_offer_match
 from app.scrapers.registry import ConnectorRegistry, build_default_registry
 from app.scrapers.types import RawOffer, ScraperError
 
+SINGLE_BRAND_STORES: dict[str, frozenset[str]] = {
+    "natura": frozenset({"natura"}),
+    "oboticario": frozenset({"o-boticario", "oboticario", "boticario"}),
+    "granado": frozenset({"granado", "phebo"}),
+}
+
 live_search_cache: TTLCache[list[RawOffer]] = TTLCache(
     default_ttl_seconds=float(get_settings().scraper_live_cache_ttl_seconds)
 )
@@ -99,6 +105,14 @@ class LiveSearchService:
             for s in (await session.scalars(stores_stmt)).all()
             if self.registry.get(s.slug) is not None
         ]
+        if not store_slugs:
+            brand_slug = (perfume.brand.slug or "").strip().lower()
+            active_stores = [
+                s
+                for s in active_stores
+                if s.slug not in SINGLE_BRAND_STORES
+                or brand_slug in SINGLE_BRAND_STORES[s.slug]
+            ]
 
         timeout_seconds = float(get_settings().scraper_default_timeout_seconds)
         tasks = [

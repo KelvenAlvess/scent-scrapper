@@ -5,7 +5,7 @@ from app.scrapers.base import BaseStoreConnector
 from app.scrapers.http import ScraperHttpClient
 from app.scrapers.normalizer import extract_perfume_attributes, parse_brl_price_to_cents
 from app.scrapers.stores._common import parse_html_product_quote
-from app.scrapers.types import ParseError, RawOffer, RawPriceQuote
+from app.scrapers.types import ConnectorBlockedError, ParseError, RawOffer, RawPriceQuote
 
 _ITEM_ID_RE = re.compile(r"\b(MLB)-?(\d{6,14})\b", re.IGNORECASE)
 
@@ -36,12 +36,20 @@ class MercadoLivreConnector(BaseStoreConnector):
         return f"MLB{match.group(2)}"
 
     async def search(self, query: str, limit: int = 10) -> list[RawOffer]:
-        response = await self.http.get(
-            "https://api.mercadolibre.com/sites/MLB/search",
-            params={"q": query, "limit": limit},
-            headers=self._auth_headers(),
-            min_request_interval=self.min_request_interval,
-        )
+        try:
+            response = await self.http.get(
+                "https://api.mercadolibre.com/sites/MLB/search",
+                params={"q": query, "limit": limit},
+                headers=self._auth_headers(),
+                min_request_interval=self.min_request_interval,
+            )
+        except ConnectorBlockedError as exc:
+            if not self._access_token:
+                raise ConnectorBlockedError(
+                    "A API do Mercado Livre exige autenticação OAuth (HTTP 403). "
+                    "Configure MERCADOLIVRE_ACCESS_TOKEN no .env para habilitar buscas automáticas."
+                ) from exc
+            raise
         data = response.json()
         results = data.get("results") or []
         offers: list[RawOffer] = []
@@ -87,11 +95,20 @@ class MercadoLivreConnector(BaseStoreConnector):
     async def fetch_listing(self, url: str) -> RawPriceQuote:
         item_id = self._extract_item_id(url)
         if item_id:
-            response = await self.http.get(
-                f"https://api.mercadolibre.com/items/{item_id}",
-                headers=self._auth_headers(),
-                min_request_interval=self.min_request_interval,
-            )
+            try:
+                response = await self.http.get(
+                    f"https://api.mercadolibre.com/items/{item_id}",
+                    headers=self._auth_headers(),
+                    min_request_interval=self.min_request_interval,
+                )
+            except ConnectorBlockedError as exc:
+                if not self._access_token:
+                    raise ConnectorBlockedError(
+                        "A API do Mercado Livre exige autenticação OAuth (HTTP 403). "
+                        "Configure MERCADOLIVRE_ACCESS_TOKEN no .env para habilitar buscas "
+                        "automáticas."
+                    ) from exc
+                raise
             data = response.json()
             title = str(data.get("title") or "").strip()
             if not title:

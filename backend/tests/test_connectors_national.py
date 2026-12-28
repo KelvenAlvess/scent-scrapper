@@ -70,23 +70,40 @@ async def test_boticario_vtex_search_and_fetch() -> None:
 
 
 @respx.mock
-async def test_granado_search_and_out_of_stock_fetch() -> None:
-    search_html = (FIXTURES / "granado_search.html").read_text(encoding="utf-8")
+async def test_granado_deco_search_and_out_of_stock_fetch() -> None:
+    search_html = """
+    <div
+      id="product-card-501"
+      class="group flex flex-col w-full h-full"
+      data-deco="view-product"
+      data-product-sku="GRN-501"
+    >
+      <a href="/granado/perfume-boemia-75ml-granado">
+        <span class="line-clamp-2">Perfume Granado Boemia EDP 75ml</span>
+      </a>
+      <div class="flex-col grow pt-4">
+        <div>R$&nbsp;295,00</div>
+        <p>ou 10x de R$&nbsp;29,50 sem juros</p>
+      </div>
+    </div>
+    """
     product_html = (FIXTURES / "granado_product.html").read_text(encoding="utf-8")
 
-    respx.get("https://www.granado.com.br/catalogsearch/result/").mock(
+    route = respx.get("https://www.granado.com.br/granado/catalogsearch/result").mock(
         return_value=httpx.Response(200, text=search_html)
     )
-    respx.get("https://www.granado.com.br/boemia-edp-75ml").mock(
+    respx.get("https://www.granado.com.br/granado/perfume-boemia-75ml-granado").mock(
         return_value=httpx.Response(200, text=product_html)
     )
 
     connector = GranadoConnector(http_client=ScraperHttpClient(max_retries=0))
     connector.min_request_interval = 0.0
 
-    offers = await connector.search("Boemia")
+    offers = await connector.search("Granado Boemia EDP 75ml")
+    assert route.call_count == 1
     assert len(offers) == 1
     assert offers[0].price_cash_cents == 29500
+    assert offers[0].max_installments == 10
     assert offers[0].attributes.volume_ml == 75
     assert offers[0].attributes.concentration == "EDP"
     assert offers[0].external_sku == "GRN-501"

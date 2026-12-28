@@ -1,3 +1,4 @@
+import re
 from urllib.parse import urljoin
 
 from selectolax.parser import HTMLParser
@@ -13,6 +14,26 @@ from app.scrapers.normalizer import (
     parse_price_text,
 )
 from app.scrapers.types import ConnectorBlockedError, ParseError, RawOffer, RawPriceQuote
+
+_NOISE_CONCENTRATION_RE = re.compile(
+    r"\b(?:deo\s+col[oô]nia|col[oô]nia|eau\s+de\s+parfum|eau\s+de\s+toilette|"
+    r"eau\s+de\s+cologne|extrait(?:\s+de\s+parfum)?|edp|edt|edc|parfum)\b",
+    re.IGNORECASE,
+)
+_NOISE_VOLUME_RE = re.compile(r"\b\d{2,4}\s*ml\b", re.IGNORECASE)
+_WHITESPACE_RE = re.compile(r"\s+")
+
+
+def simplify_house_query(query: str, house_terms: tuple[str, ...] = ()) -> str:
+    """Remove house brand names, concentrations, and volumes for single-brand storefronts."""
+    cleaned = query
+    for term in house_terms:
+        pattern = re.compile(rf"\b{re.escape(term)}\b", re.IGNORECASE)
+        cleaned = pattern.sub(" ", cleaned)
+    cleaned = _NOISE_CONCENTRATION_RE.sub(" ", cleaned)
+    cleaned = _NOISE_VOLUME_RE.sub(" ", cleaned)
+    cleaned = _WHITESPACE_RE.sub(" ", cleaned).strip()
+    return cleaned or query.strip()
 
 
 def parse_vtex_search_results(

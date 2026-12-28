@@ -134,3 +134,47 @@ async def test_link_listing_manual_url_direct_payload_and_delete(
     del_resp = await client.delete(f"/api/listings/{created['id']}")
     assert del_resp.status_code == 204
     assert (await client.delete(f"/api/listings/{created['id']}")).status_code == 404
+
+
+@respx.mock
+async def test_live_offers_skips_unrelated_single_brand_stores(
+    client: AsyncClient,
+    db_session: AsyncSession,
+) -> None:
+    await seed_stores(db_session)
+    await seed_br_catalog(db_session)
+
+    sauvage = await db_session.scalar(select(Perfume).where(Perfume.slug == "dior-sauvage-edp"))
+    assert sauvage is not None
+
+    ml_route = respx.get("https://api.mercadolibre.com/sites/MLB/search").mock(
+        return_value=httpx.Response(200, json={"results": []})
+    )
+    amz_route = respx.get("https://www.amazon.com.br/s").mock(
+        return_value=httpx.Response(200, text="<html></html>")
+    )
+    nuancielo_route = respx.get("https://www.nuancielo.com.br/produtos").mock(
+        return_value=httpx.Response(200, text="<html></html>")
+    )
+    itb_route = respx.get("https://intheboxperfumes.com.br/search/suggest.json").mock(
+        return_value=httpx.Response(200, json={"resources": {"results": {"products": []}}})
+    )
+    natura_route = respx.get("https://www.natura.com.br/s/produtos").mock(
+        return_value=httpx.Response(403, text="blocked")
+    )
+    boti_route = respx.get(
+        "https://www.boticario.com.br/api/catalog_system/pub/products/search"
+    ).mock(return_value=httpx.Response(403, text="blocked"))
+    granado_route = respx.get("https://www.granado.com.br/granado/catalogsearch/result").mock(
+        return_value=httpx.Response(200, text="<html></html>")
+    )
+
+    resp = await client.get(f"/api/perfumes/{sauvage.id}/live-offers")
+    assert resp.status_code == 200
+    assert ml_route.call_count == 1
+    assert amz_route.call_count == 1
+    assert nuancielo_route.call_count >= 1
+    assert itb_route.call_count >= 1
+    assert natura_route.call_count == 0
+    assert boti_route.call_count == 0
+    assert granado_route.call_count == 0

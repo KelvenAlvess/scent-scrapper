@@ -78,3 +78,16 @@ async def test_amazon_search_fetch_and_captcha_handling() -> None:
 
     with pytest.raises(ConnectorBlockedError):
         await connector.fetch_listing("https://www.amazon.com.br/dp/B00CAPTCHA")
+
+
+@respx.mock
+async def test_mercadolivre_403_without_token_explains_oauth_requirement() -> None:
+    respx.get("https://api.mercadolibre.com/sites/MLB/search").mock(
+        return_value=httpx.Response(403, json={"message": "forbidden"})
+    )
+
+    connector = MercadoLivreConnector(http_client=ScraperHttpClient(max_retries=0))
+    connector._access_token = ""
+
+    with pytest.raises(ConnectorBlockedError, match="MERCADOLIVRE_ACCESS_TOKEN"):
+        await connector.search("Dior Sauvage EDP")
