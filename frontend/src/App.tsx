@@ -2,8 +2,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router";
 
 import { AppShell } from "@/components/layout/AppShell";
-import { HomePage } from "@/pages/HomePage";
+import { PerfumeDetailPage } from "@/pages/PerfumeDetailPage";
 import { PlaceholderPage } from "@/pages/PlaceholderPage";
+import { SearchPage } from "@/pages/SearchPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -20,13 +21,14 @@ export function App() {
       <BrowserRouter>
         <AppShell>
           <Routes>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<SearchPage />} />
+            <Route path="/perfumes/:id" element={<PerfumeDetailPage />} />
             <Route
               path="/watchlist"
               element={
                 <PlaceholderPage
                   title="Watchlist & Alertas"
-                  stage="Etapa 4 / Etapa 6"
+                  stage="Etapa 6"
                   description="Gerenciamento de perfumes monitorados, preço-alvo e histórico de alertas via RabbitMQ (e-mail + ntfy)."
                 />
               }
@@ -36,7 +38,7 @@ export function App() {
               element={
                 <PlaceholderPage
                   title="Coleção & Recomendações"
-                  stage="Etapa 5 / Etapa 6"
+                  stage="Etapa 6"
                   description="Busca semântica em linguagem natural, perfil olfativo pessoal via pgvector e re-ranking por oportunidade de preço."
                 />
               }
