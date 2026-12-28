@@ -2,7 +2,34 @@
 
 Buscador de preços de perfumes com foco em **histórico de preços ao longo do tempo**, comparação entre lojas e alertas automáticos de queda de preço.
 
-> **Status do projeto:** Planejamento arquitetural concluído — pronto para scaffold inicial do monorepo.
+> **Status do projeto:** Etapa 1 concluída (infraestrutura Docker, backend FastAPI e frontend React + Tailwind inicializados).
+
+## Como Rodar Localmente
+
+1. **Subir serviços de infraestrutura (PostgreSQL + pgvector, RabbitMQ e Mailpit):**
+   ```bash
+   cp .env.example .env
+   docker compose up -d
+   ```
+   - RabbitMQ Management UI: http://localhost:15672
+   - Mailpit Web UI (e-mails de teste): http://localhost:8025
+
+2. **Subir o backend (FastAPI):**
+   ```bash
+   cd backend
+   uv sync
+   uv run uvicorn app.main:app --reload
+   ```
+   - Swagger UI: http://127.0.0.1:8000/docs
+
+3. **Subir o frontend (React + Vite):**
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+   - Aplicação web: http://localhost:5173
+   - Regerar tipos OpenAPI após alterar rotas do backend: `npm run generate:api`
 
 ## Principais Funcionalidades Planejadas
 
@@ -33,7 +60,7 @@ Para detalhes completos de arquitetura, topologia de filas, estratégia de conec
 ## Roadmap Inicial
 
 1. [x] Definição da stack, arquitetura e modelagem de dados (`docs/architecture.md`)
-2. [ ] Scaffold do monorepo (`backend/`, `frontend/`, `docker-compose.yml` com PostgreSQL + RabbitMQ + Mailpit)
+2. [x] Scaffold do monorepo (`backend/`, `frontend/`, `docker-compose.yml` com PostgreSQL + pgvector + RabbitMQ + Mailpit)
 3. [ ] Schema inicial (Alembic) + scripts de seed do catálogo (dataset Fragrantica + marcas BR/contratipos)
 4. [ ] Pipeline de normalização de variantes + primeiros conectores de lojas com testes em fixtures
 5. [ ] Workers RabbitMQ (coleta da watchlist + alertas por e-mail e push)
