@@ -21,17 +21,430 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/perfumes/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Busca fuzzy no catálogo de perfumes */
+        get: operations["search_perfumes_endpoint_api_perfumes_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/perfumes/{perfume_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detalhes de um perfume, variantes, contratipos e ofertas vinculadas */
+        get: operations["get_perfume_endpoint_api_perfumes__perfume_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/perfumes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cadastra manualmente um novo perfume no catálogo */
+        post: operations["create_perfume_endpoint_api_perfumes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/perfumes/{perfume_id}/variants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Adiciona uma nova variante (volume/apresentação) a um perfume */
+        post: operations["create_variant_endpoint_api_perfumes__perfume_id__variants_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/brands": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lista marcas cadastradas no catálogo */
+        get: operations["list_brands_endpoint_api_brands_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stores": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lista lojas suportadas para busca e histórico */
+        get: operations["list_stores_endpoint_api_stores_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/perfumes/{perfume_id}/live-offers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Busca sob demanda de ofertas nas lojas suportadas */
+        get: operations["get_live_offers_endpoint_api_perfumes__perfume_id__live_offers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/listings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Vincula um anúncio ou URL manual a uma variante e registra o primeiro snapshot */
+        post: operations["create_listing_endpoint_api_listings_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/listings/{listing_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove um anúncio vinculado */
+        delete: operations["delete_listing_endpoint_api_listings__listing_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/watchlist": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lista variantes monitoradas na watchlist */
+        get: operations["list_watchlist_endpoint_api_watchlist_get"];
+        put?: never;
+        /** Adiciona uma variante à watchlist */
+        post: operations["create_watchlist_endpoint_api_watchlist_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/watchlist/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove uma variante da watchlist */
+        delete: operations["delete_watchlist_endpoint_api_watchlist__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Atualiza preço-alvo ou status de monitoramento */
+        patch: operations["update_watchlist_endpoint_api_watchlist__item_id__patch"];
+        trace?: never;
+    };
+    "/api/watchlist/{item_id}/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Executa coleta manual imediata dos anúncios vinculados a um item da watchlist */
+        post: operations["refresh_watchlist_endpoint_api_watchlist__item_id__refresh_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/variants/{variant_id}/price-history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Retorna série histórica de preços por loja e estatísticas agregadas da variante */
+        get: operations["get_variant_price_history_endpoint_api_variants__variant_id__price_history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lista o histórico recente de alertas enviados */
+        get: operations["list_notifications_endpoint_api_notifications_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notifications/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publica um alerta de teste no RabbitMQ para validar e-mail (Mailpit) e push (ntfy) */
+        post: operations["test_notification_endpoint_api_notifications_test_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/perfumes/{perfume_id}/similar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Busca perfumes olfativamente similares via pgvector (inclui contratipos) */
+        get: operations["get_similar_perfumes_endpoint_api_perfumes__perfume_id__similar_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recommendations/semantic": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Busca semântica em linguagem natural com filtro opcional de preço */
+        get: operations["semantic_search_endpoint_api_recommendations_semantic_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recommendations/for-you": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Recomendações personalizadas com re-ranking por oportunidade de preço */
+        get: operations["for_you_endpoint_api_recommendations_for_you_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/collection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lista a coleção e avaliações pessoais de perfumes */
+        get: operations["list_collection_endpoint_api_collection_get"];
+        /** Adiciona ou atualiza um perfume na sua coleção/avaliação */
+        put: operations["upsert_collection_endpoint_api_collection_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/collection/{perfume_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove um perfume da sua coleção */
+        delete: operations["delete_collection_endpoint_api_collection__perfume_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/preferences/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lista notas preferidas e evitadas */
+        get: operations["list_note_preferences_endpoint_api_preferences_notes_get"];
+        /** Cadastra ou atualiza preferência de uma nota olfativa */
+        put: operations["upsert_note_preference_endpoint_api_preferences_notes_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/preferences/notes/{preference_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove uma preferência de nota */
+        delete: operations["delete_note_preference_endpoint_api_preferences_notes__preference_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** BrandRead */
+        BrandRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Country */
+            country?: string | null;
+        };
+        /** ForYouRecommendationsResponse */
+        ForYouRecommendationsResponse: {
+            /** Profile Perfumes Count */
+            profile_perfumes_count: number;
+            /** Avoided Notes */
+            avoided_notes?: string[];
+            /** Preferred Notes */
+            preferred_notes?: string[];
+            /** Items */
+            items?: components["schemas"]["RecommendedPerfumeRead"][];
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
+        };
         /** HealthResponse */
         HealthResponse: {
             /**
              * Status
-             * @constant
+             * @enum {string}
              */
-            status: "ok";
+            status: "ok" | "degraded";
+            /**
+             * Database
+             * @enum {string}
+             */
+            database: "ok" | "error";
             /** App */
             app: string;
             /** Version */
@@ -43,6 +456,817 @@ export interface components {
              * Format: date-time
              */
             timestamp: string;
+        };
+        /** ListingOfferSummary */
+        ListingOfferSummary: {
+            /**
+             * Listing Id
+             * Format: uuid
+             */
+            listing_id: string;
+            /** Store Slug */
+            store_slug: string;
+            /** Store Name */
+            store_name: string;
+            /** Url */
+            url: string;
+            /** Raw Title */
+            raw_title: string;
+            /** Is Verified */
+            is_verified: boolean;
+            /** Latest Price Cash Cents */
+            latest_price_cash_cents?: number | null;
+            /** Latest Price Installment Cents */
+            latest_price_installment_cents?: number | null;
+            /** Max Installments */
+            max_installments?: number | null;
+            /** In Stock */
+            in_stock?: boolean | null;
+            /** Captured At */
+            captured_at?: string | null;
+        };
+        /** LiveOfferRead */
+        LiveOfferRead: {
+            /** Store Slug */
+            store_slug: string;
+            /** Store Name */
+            store_name: string;
+            /** Url */
+            url: string;
+            /** Raw Title */
+            raw_title: string;
+            /** Price Cash Cents */
+            price_cash_cents?: number | null;
+            /** Price Installment Cents */
+            price_installment_cents?: number | null;
+            /** Max Installments */
+            max_installments?: number | null;
+            /**
+             * In Stock
+             * @default true
+             */
+            in_stock: boolean;
+            /** External Sku */
+            external_sku?: string | null;
+            /** Image Url */
+            image_url?: string | null;
+            /** Detected Concentration */
+            detected_concentration?: string | null;
+            /** Detected Volume Ml */
+            detected_volume_ml?: number | null;
+            /**
+             * Detected Packaging Type
+             * @default regular
+             */
+            detected_packaging_type: string;
+            /** Match Confidence */
+            match_confidence: number;
+            /**
+             * From Cache
+             * @default false
+             */
+            from_cache: boolean;
+        };
+        /** LiveSearchResponse */
+        LiveSearchResponse: {
+            /**
+             * Perfume Id
+             * Format: uuid
+             */
+            perfume_id: string;
+            /** Variant Id */
+            variant_id?: string | null;
+            /** Query */
+            query: string;
+            /** Offers */
+            offers?: components["schemas"]["LiveOfferRead"][];
+            /** Store Errors */
+            store_errors?: components["schemas"]["StoreSearchErrorRead"][];
+        };
+        /** NotesSchema */
+        NotesSchema: {
+            /** Top */
+            top?: string[];
+            /** Heart */
+            heart?: string[];
+            /** Base */
+            base?: string[];
+        };
+        /** NotificationLogRead */
+        NotificationLogRead: {
+            /** Id */
+            id: number;
+            /** Watchlist Item Id */
+            watchlist_item_id?: string | null;
+            /** Store Listing Id */
+            store_listing_id?: string | null;
+            /** Channel */
+            channel: string;
+            /** Event Type */
+            event_type: string;
+            /** Price Cents */
+            price_cents: number;
+            /** Status */
+            status: string;
+            /** Error Message */
+            error_message?: string | null;
+            /**
+             * Sent At
+             * Format: date-time
+             */
+            sent_at: string;
+        };
+        /** NotificationTestRequest */
+        NotificationTestRequest: {
+            /**
+             * Perfume Name
+             * @default Sauvage
+             */
+            perfume_name: string;
+            /**
+             * Brand Name
+             * @default Dior
+             */
+            brand_name: string;
+            /**
+             * Volume Ml
+             * @default 100
+             */
+            volume_ml: number;
+            /**
+             * Store Name
+             * @default Mercado Livre
+             */
+            store_name: string;
+            /**
+             * Url
+             * @default https://www.mercadolivre.com.br/
+             */
+            url: string;
+            /**
+             * Price Cash Cents
+             * @default 49990
+             */
+            price_cash_cents: number;
+            /**
+             * Target Price Cents
+             * @default 52000
+             */
+            target_price_cents: number | null;
+        };
+        /** NotificationTestResponse */
+        NotificationTestResponse: {
+            /** Published */
+            published: boolean;
+            /** Event Type */
+            event_type: string;
+            /** Exchange */
+            exchange: string;
+            /** Routing Key */
+            routing_key: string;
+            /** Message */
+            message: string;
+        };
+        /** PerfumeCreate */
+        PerfumeCreate: {
+            /** Brand Name */
+            brand_name: string;
+            /** Brand Country */
+            brand_country?: string | null;
+            /** Name */
+            name: string;
+            /** Concentration */
+            concentration?: string | null;
+            /** Release Year */
+            release_year?: number | null;
+            /** Gender */
+            gender?: string | null;
+            notes?: components["schemas"]["NotesSchema"];
+            /** Accords */
+            accords?: string[];
+            /** Image Url */
+            image_url?: string | null;
+            /** Variants */
+            variants?: components["schemas"]["PerfumeVariantCreate"][];
+        };
+        /** PerfumeDetailRead */
+        PerfumeDetailRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            brand: components["schemas"]["BrandRead"];
+            /** Concentration */
+            concentration?: string | null;
+            /** Release Year */
+            release_year?: number | null;
+            /** Gender */
+            gender?: string | null;
+            /** Accords */
+            accords?: string[];
+            /** Image Url */
+            image_url?: string | null;
+            /**
+             * Variants Count
+             * @default 0
+             */
+            variants_count: number;
+            /** Best Price Cash Cents */
+            best_price_cash_cents?: number | null;
+            /** Similarity Score */
+            similarity_score?: number | null;
+            notes?: components["schemas"]["NotesSchema"];
+            /** Source */
+            source: string;
+            /** External Url */
+            external_url?: string | null;
+            /** Variants */
+            variants?: components["schemas"]["PerfumeVariantRead"][];
+            /** Relations */
+            relations?: components["schemas"]["PerfumeRelationRead"][];
+        };
+        /** PerfumeRelationRead */
+        PerfumeRelationRead: {
+            /** Relation Type */
+            relation_type: string;
+            /**
+             * Direction
+             * @enum {string}
+             */
+            direction: "outgoing" | "incoming";
+            /**
+             * Related Perfume Id
+             * Format: uuid
+             */
+            related_perfume_id: string;
+            /** Related Perfume Name */
+            related_perfume_name: string;
+            /** Related Perfume Slug */
+            related_perfume_slug: string;
+            /** Related Brand Name */
+            related_brand_name: string;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** PerfumeSearchResponse */
+        PerfumeSearchResponse: {
+            /** Items */
+            items: components["schemas"]["PerfumeSummaryRead"][];
+            /** Total */
+            total: number;
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+        };
+        /** PerfumeSummaryRead */
+        PerfumeSummaryRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            brand: components["schemas"]["BrandRead"];
+            /** Concentration */
+            concentration?: string | null;
+            /** Release Year */
+            release_year?: number | null;
+            /** Gender */
+            gender?: string | null;
+            /** Accords */
+            accords?: string[];
+            /** Image Url */
+            image_url?: string | null;
+            /**
+             * Variants Count
+             * @default 0
+             */
+            variants_count: number;
+            /** Best Price Cash Cents */
+            best_price_cash_cents?: number | null;
+            /** Similarity Score */
+            similarity_score?: number | null;
+        };
+        /** PerfumeVariantCreate */
+        PerfumeVariantCreate: {
+            /** Volume Ml */
+            volume_ml: number;
+            /**
+             * Packaging Type
+             * @default regular
+             * @enum {string}
+             */
+            packaging_type: "regular" | "tester" | "decant" | "refill" | "coffret";
+            /** Ean Gtin */
+            ean_gtin?: string | null;
+        };
+        /** PerfumeVariantRead */
+        PerfumeVariantRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Volume Ml */
+            volume_ml: number;
+            /** Packaging Type */
+            packaging_type: string;
+            /** Ean Gtin */
+            ean_gtin?: string | null;
+            /** Best Price Cash Cents */
+            best_price_cash_cents?: number | null;
+            /** Offers */
+            offers?: components["schemas"]["ListingOfferSummary"][];
+        };
+        /** PriceHistoryStatsRead */
+        PriceHistoryStatsRead: {
+            /** Current Best Price Cents */
+            current_best_price_cents?: number | null;
+            /** All Time Low Cents */
+            all_time_low_cents?: number | null;
+            /** All Time High Cents */
+            all_time_high_cents?: number | null;
+            /** Avg 90D Cents */
+            avg_90d_cents?: number | null;
+            /** Delta Vs Avg 90D Pct */
+            delta_vs_avg_90d_pct?: number | null;
+            /**
+             * Is All Time Low
+             * @default false
+             */
+            is_all_time_low: boolean;
+            /**
+             * Snapshots Count
+             * @default 0
+             */
+            snapshots_count: number;
+        };
+        /** PricePointRead */
+        PricePointRead: {
+            /**
+             * Captured At
+             * Format: date-time
+             */
+            captured_at: string;
+            /** Price Cash Cents */
+            price_cash_cents: number;
+            /** Price Installment Cents */
+            price_installment_cents?: number | null;
+            /** Max Installments */
+            max_installments?: number | null;
+            /** In Stock */
+            in_stock: boolean;
+        };
+        /** RecommendedPerfumeRead */
+        RecommendedPerfumeRead: {
+            /**
+             * Perfume Id
+             * Format: uuid
+             */
+            perfume_id: string;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Brand Name */
+            brand_name: string;
+            /** Brand Slug */
+            brand_slug: string;
+            /** Concentration */
+            concentration?: string | null;
+            /** Gender */
+            gender?: string | null;
+            /** Accords */
+            accords?: string[];
+            notes?: components["schemas"]["NotesSchema"];
+            /** Image Url */
+            image_url?: string | null;
+            /** Similarity Score */
+            similarity_score: number;
+            /** Final Score */
+            final_score: number;
+            /** Best Price Cash Cents */
+            best_price_cash_cents?: number | null;
+            /** Avg 90D Cents */
+            avg_90d_cents?: number | null;
+            /** Delta Vs Avg 90D Pct */
+            delta_vs_avg_90d_pct?: number | null;
+            /**
+             * Is All Time Low
+             * @default false
+             */
+            is_all_time_low: boolean;
+            /**
+             * Is Clone Alternative
+             * @default false
+             */
+            is_clone_alternative: boolean;
+            /** Reasons */
+            reasons?: string[];
+        };
+        /** SemanticSearchResponse */
+        SemanticSearchResponse: {
+            /** Query */
+            query: string;
+            /** Max Price Cents */
+            max_price_cents?: number | null;
+            /** Items */
+            items?: components["schemas"]["RecommendedPerfumeRead"][];
+        };
+        /** SimilarPerfumesResponse */
+        SimilarPerfumesResponse: {
+            /**
+             * Source Perfume Id
+             * Format: uuid
+             */
+            source_perfume_id: string;
+            /** Source Perfume Name */
+            source_perfume_name: string;
+            /** Items */
+            items?: components["schemas"]["RecommendedPerfumeRead"][];
+        };
+        /** StoreListingCreate */
+        StoreListingCreate: {
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+            /** Url */
+            url: string;
+            /** Store Slug */
+            store_slug?: string | null;
+            /** Raw Title */
+            raw_title?: string | null;
+            /** Price Cash Cents */
+            price_cash_cents?: number | null;
+            /** Price Installment Cents */
+            price_installment_cents?: number | null;
+            /** Max Installments */
+            max_installments?: number | null;
+            /**
+             * In Stock
+             * @default true
+             */
+            in_stock: boolean;
+            /** External Sku */
+            external_sku?: string | null;
+            /**
+             * Match Confidence
+             * @default 1
+             */
+            match_confidence: number;
+            /**
+             * Is Verified
+             * @default true
+             */
+            is_verified: boolean;
+        };
+        /** StoreListingRead */
+        StoreListingRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+            /** Store Slug */
+            store_slug: string;
+            /** Store Name */
+            store_name: string;
+            /** Url */
+            url: string;
+            /** External Sku */
+            external_sku?: string | null;
+            /** Raw Title */
+            raw_title: string;
+            /** Match Confidence */
+            match_confidence: number;
+            /** Is Verified */
+            is_verified: boolean;
+            /** Is Active */
+            is_active: boolean;
+            /** Latest Price Cash Cents */
+            latest_price_cash_cents?: number | null;
+            /** Latest Price Installment Cents */
+            latest_price_installment_cents?: number | null;
+            /** Max Installments */
+            max_installments?: number | null;
+            /** In Stock */
+            in_stock?: boolean | null;
+            /** Captured At */
+            captured_at?: string | null;
+        };
+        /** StorePriceSeriesRead */
+        StorePriceSeriesRead: {
+            /**
+             * Store Listing Id
+             * Format: uuid
+             */
+            store_listing_id: string;
+            /** Store Slug */
+            store_slug: string;
+            /** Store Name */
+            store_name: string;
+            /** Url */
+            url: string;
+            /** Points */
+            points?: components["schemas"]["PricePointRead"][];
+        };
+        /** StoreRead */
+        StoreRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Base Url */
+            base_url: string;
+            /** Connector Type */
+            connector_type: string;
+            /** Is Active */
+            is_active: boolean;
+        };
+        /** StoreSearchErrorRead */
+        StoreSearchErrorRead: {
+            /** Store Slug */
+            store_slug: string;
+            /** Store Name */
+            store_name: string;
+            /** Error Type */
+            error_type: string;
+            /** Message */
+            message: string;
+        };
+        /** UserNotePreferenceRead */
+        UserNotePreferenceRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Note Name */
+            note_name: string;
+            /**
+             * Preference
+             * @enum {string}
+             */
+            preference: "preferred" | "avoided";
+            /** Weight */
+            weight: number;
+        };
+        /** UserNotePreferenceUpsert */
+        UserNotePreferenceUpsert: {
+            /** Note Name */
+            note_name: string;
+            /**
+             * Preference
+             * @enum {string}
+             */
+            preference: "preferred" | "avoided";
+            /**
+             * Weight
+             * @default 1
+             */
+            weight: number;
+        };
+        /** UserPerfumeRead */
+        UserPerfumeRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Perfume Id
+             * Format: uuid
+             */
+            perfume_id: string;
+            /** Perfume Name */
+            perfume_name: string;
+            /** Brand Name */
+            brand_name: string;
+            /** Concentration */
+            concentration?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "owned" | "tested" | "wishlist" | "disliked";
+            /** Rating */
+            rating?: number | null;
+            /** Personal Notes */
+            personal_notes?: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** UserPerfumeUpsert */
+        UserPerfumeUpsert: {
+            /**
+             * Perfume Id
+             * Format: uuid
+             */
+            perfume_id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "owned" | "tested" | "wishlist" | "disliked";
+            /** Rating */
+            rating?: number | null;
+            /** Personal Notes */
+            personal_notes?: string | null;
+        };
+        /** ValidationError */
+        ValidationError: {
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+            /** Input */
+            input?: unknown;
+            /** Context */
+            ctx?: Record<string, never>;
+        };
+        /** VariantPriceHistoryRead */
+        VariantPriceHistoryRead: {
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+            /**
+             * Perfume Id
+             * Format: uuid
+             */
+            perfume_id: string;
+            /** Perfume Name */
+            perfume_name: string;
+            /** Brand Name */
+            brand_name: string;
+            /** Concentration */
+            concentration?: string | null;
+            /** Volume Ml */
+            volume_ml: number;
+            /** Packaging Type */
+            packaging_type: string;
+            /**
+             * Range
+             * @enum {string}
+             */
+            range: "30d" | "90d" | "1y" | "all";
+            /** Target Price Cents */
+            target_price_cents?: number | null;
+            stats: components["schemas"]["PriceHistoryStatsRead"];
+            /** Series */
+            series?: components["schemas"]["StorePriceSeriesRead"][];
+        };
+        /** WatchlistCreate */
+        WatchlistCreate: {
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+            /** Target Price Cents */
+            target_price_cents?: number | null;
+            /**
+             * Notify All Time Low
+             * @default true
+             */
+            notify_all_time_low: boolean;
+            /**
+             * Is Active
+             * @default true
+             */
+            is_active: boolean;
+        };
+        /** WatchlistItemRead */
+        WatchlistItemRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+            /**
+             * Perfume Id
+             * Format: uuid
+             */
+            perfume_id: string;
+            /** Perfume Name */
+            perfume_name: string;
+            /** Brand Name */
+            brand_name: string;
+            /** Concentration */
+            concentration?: string | null;
+            /** Volume Ml */
+            volume_ml: number;
+            /** Packaging Type */
+            packaging_type: string;
+            /** Target Price Cents */
+            target_price_cents?: number | null;
+            /** Notify All Time Low */
+            notify_all_time_low: boolean;
+            /** Is Active */
+            is_active: boolean;
+            /**
+             * Listings Count
+             * @default 0
+             */
+            listings_count: number;
+            /** Current Best Price Cents */
+            current_best_price_cents?: number | null;
+            /** All Time Low Cents */
+            all_time_low_cents?: number | null;
+            /**
+             * Is All Time Low
+             * @default false
+             */
+            is_all_time_low: boolean;
+            /**
+             * Target Reached
+             * @default false
+             */
+            target_reached: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** WatchlistRefreshError */
+        WatchlistRefreshError: {
+            /**
+             * Store Listing Id
+             * Format: uuid
+             */
+            store_listing_id: string;
+            /** Store Slug */
+            store_slug: string;
+            /** Url */
+            url: string;
+            /** Error Type */
+            error_type: string;
+            /** Message */
+            message: string;
+        };
+        /** WatchlistRefreshResponse */
+        WatchlistRefreshResponse: {
+            /**
+             * Watchlist Item Id
+             * Format: uuid
+             */
+            watchlist_item_id: string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+            /** Refreshed Count */
+            refreshed_count: number;
+            /** Errors */
+            errors?: components["schemas"]["WatchlistRefreshError"][];
+        };
+        /** WatchlistUpdate */
+        WatchlistUpdate: {
+            /** Target Price Cents */
+            target_price_cents?: number | null;
+            /** Notify All Time Low */
+            notify_all_time_low?: boolean | null;
+            /** Is Active */
+            is_active?: boolean | null;
         };
     };
     responses: never;
@@ -69,6 +1293,818 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    search_perfumes_endpoint_api_perfumes_search_get: {
+        parameters: {
+            query?: {
+                /** @description Termo de busca (marca, nome ou concentração) */
+                q?: string | null;
+                /** @description Slug da marca */
+                brand?: string | null;
+                /** @description Gênero (masculine, feminine, unisex) */
+                gender?: string | null;
+                /** @description Concentração (EDT, EDP, Parfum) */
+                concentration?: string | null;
+                /** @description Nota olfativa (ex: baunilha, oud) */
+                note?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerfumeSearchResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_perfume_endpoint_api_perfumes__perfume_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perfume_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerfumeDetailRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_perfume_endpoint_api_perfumes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PerfumeCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerfumeDetailRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_variant_endpoint_api_perfumes__perfume_id__variants_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perfume_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PerfumeVariantCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerfumeVariantRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_brands_endpoint_api_brands_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrandRead"][];
+                };
+            };
+        };
+    };
+    list_stores_endpoint_api_stores_get: {
+        parameters: {
+            query?: {
+                active_only?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StoreRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_live_offers_endpoint_api_perfumes__perfume_id__live_offers_get: {
+        parameters: {
+            query?: {
+                variant_id?: string | null;
+                /** @description Lista separada por vírgula de slugs de loja (ex: mercadolivre,natura) */
+                stores?: string | null;
+                limit_per_store?: number;
+                bypass_cache?: boolean;
+            };
+            header?: never;
+            path: {
+                perfume_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveSearchResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_listing_endpoint_api_listings_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreListingCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StoreListingRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_listing_endpoint_api_listings__listing_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_watchlist_endpoint_api_watchlist_get: {
+        parameters: {
+            query?: {
+                active_only?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WatchlistItemRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_watchlist_endpoint_api_watchlist_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WatchlistCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WatchlistItemRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_watchlist_endpoint_api_watchlist__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_watchlist_endpoint_api_watchlist__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WatchlistUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WatchlistItemRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refresh_watchlist_endpoint_api_watchlist__item_id__refresh_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WatchlistRefreshResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_variant_price_history_endpoint_api_variants__variant_id__price_history_get: {
+        parameters: {
+            query?: {
+                range?: "30d" | "90d" | "1y" | "all";
+            };
+            header?: never;
+            path: {
+                variant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VariantPriceHistoryRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_notifications_endpoint_api_notifications_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationLogRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    test_notification_endpoint_api_notifications_test_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["NotificationTestRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationTestResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_similar_perfumes_endpoint_api_perfumes__perfume_id__similar_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                max_price_cents?: number | null;
+            };
+            header?: never;
+            path: {
+                perfume_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SimilarPerfumesResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    semantic_search_endpoint_api_recommendations_semantic_get: {
+        parameters: {
+            query: {
+                q: string;
+                limit?: number;
+                max_price_cents?: number | null;
+                in_stock_only?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SemanticSearchResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    for_you_endpoint_api_recommendations_for_you_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                max_price_cents?: number | null;
+                exclude_avoided?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ForYouRecommendationsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_collection_endpoint_api_collection_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserPerfumeRead"][];
+                };
+            };
+        };
+    };
+    upsert_collection_endpoint_api_collection_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UserPerfumeUpsert"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserPerfumeRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_collection_endpoint_api_collection__perfume_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perfume_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_note_preferences_endpoint_api_preferences_notes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserNotePreferenceRead"][];
+                };
+            };
+        };
+    };
+    upsert_note_preference_endpoint_api_preferences_notes_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UserNotePreferenceUpsert"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserNotePreferenceRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_note_preference_endpoint_api_preferences_notes__preference_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                preference_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
