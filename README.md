@@ -6,13 +6,26 @@ Buscador de preços de perfumes com foco em **histórico de preços ao longo do 
 
 ## Como Rodar Localmente
 
-1. **Subir serviços de infraestrutura (PostgreSQL + pgvector, RabbitMQ e Mailpit):**
+### Opção 1 — Tudo via Docker Compose (Front + Back + Infra)
+
+```bash
+cp .env.example .env
+docker compose up -d --build
+```
+
+Na inicialização, o container `app` aplica automaticamente as migrações Alembic, executa o seed idempotente (lojas + catálogo BR/contratipos) e serve a API e o frontend React compilado na mesma origem:
+- Aplicação completa (Frontend + API): http://localhost:8000
+- Swagger UI: http://localhost:8000/docs
+- RabbitMQ Management UI: http://localhost:15672
+- Mailpit Web UI (e-mails de teste): http://localhost:8025
+
+### Opção 2 — Modo Desenvolvimento (Hot Reload)
+
+1. **Subir apenas serviços de infraestrutura (PostgreSQL + pgvector, RabbitMQ e Mailpit):**
    ```bash
    cp .env.example .env
-   docker compose up -d
+   docker compose up -d db rabbitmq mailpit
    ```
-   - RabbitMQ Management UI: http://localhost:15672
-   - Mailpit Web UI (e-mails de teste): http://localhost:8025
 
 2. **Subir o backend (FastAPI), aplicar migrações e popular o catálogo:**
    ```bash

@@ -48,6 +48,50 @@ services:
       timeout: 5s
       retries: 5
 
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: scent-scrapper-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_PORT: "8000"
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-scent}:${POSTGRES_PASSWORD:-scent_dev_password}@db:5432/${POSTGRES_DB:-scent_scrapper}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-scent}:${RABBITMQ_PASSWORD:-scent_dev_password}@rabbitmq:5672/
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SMTP_FROM: ${SMTP_FROM:-alerts@scent-scrapper.local}
+      ALERT_EMAIL_TO: ${ALERT_EMAIL_TO:-user@scent-scrapper.local}
+      NTFY_BASE_URL: ${NTFY_BASE_URL:-https://ntfy.sh}
+      NTFY_TOPIC: ${NTFY_TOPIC:-scent-scrapper-dev-alerts}
+      NTFY_TOKEN: ${NTFY_TOKEN:-}
+      MERCADOLIVRE_ACCESS_TOKEN: ${MERCADOLIVRE_ACCESS_TOKEN:-}
+      FRONTEND_DIST_DIR: /app/frontend/dist
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)",
+        ]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
+
 volumes:
   postgres_data:
   rabbitmq_data:

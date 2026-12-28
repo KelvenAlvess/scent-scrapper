@@ -61,6 +61,9 @@ class Settings(BaseSettings):
     embedding_model_name: str = "intfloat/multilingual-e5-small"
     embedding_dimensions: int = 384
 
+    # Static Frontend Bundle (SPA)
+    frontend_dist_dir: str = str(ROOT_DIR / "frontend" / "dist")
+
     @property
     def cors_origins_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
