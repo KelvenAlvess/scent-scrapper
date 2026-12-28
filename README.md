@@ -1,0 +1,72 @@
+# Scent Scrapper
+
+Buscador de preços de perfumes com foco em **histórico de preços ao longo do tempo**, comparação entre lojas e alertas automáticos de queda de preço.
+
+> **Status do projeto:** Etapa 1 concluída (infraestrutura Docker, backend FastAPI e frontend React + Tailwind inicializados).
+
+## Como Rodar Localmente
+
+1. **Subir serviços de infraestrutura (PostgreSQL + pgvector, RabbitMQ e Mailpit):**
+   ```bash
+   cp .env.example .env
+   docker compose up -d
+   ```
+   - RabbitMQ Management UI: http://localhost:15672
+   - Mailpit Web UI (e-mails de teste): http://localhost:8025
+
+2. **Subir o backend (FastAPI):**
+   ```bash
+   cd backend
+   uv sync
+   uv run uvicorn app.main:app --reload
+   ```
+   - Swagger UI: http://127.0.0.1:8000/docs
+
+3. **Subir o frontend (React + Vite):**
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+   - Aplicação web: http://localhost:5173
+   - Regerar tipos OpenAPI após alterar rotas do backend: `npm run generate:api`
+
+## Principais Funcionalidades Planejadas
+
+- **Catálogo Rico (estilo Fragrantica + Rastro):** base inicial internacional alimentada por datasets públicos (notas, acordes, concentração, ano) combinada com extensão para marcas nacionais, perfumaria árabe e relações de contratipos.
+- **Coleta Híbrida:**
+  - **Busca sob demanda** nas lojas configuradas para consultar preços atuais e vincular anúncios.
+  - **Rastreamento histórico periódico** dos perfumes/variantes favoritados (watchlist), separando rigorosamente concentração (`EDT`/`EDP`/`Parfum`), volume (`ml`), tipo (`regular`/`tester`/`decant`) e preço à vista vs. parcelado.
+- **Gráficos de Histórico de Preços:** comparação temporal entre múltiplas lojas com destaque de mínima histórica e preço-alvo.
+- **Recomendações Personalizadas (`pgvector` + Oportunidade de Preço):** busca vetorial por similaridade olfativa/semântica no próprio PostgreSQL, combinada com sua coleção/preferências de notas e re-ranking por desconto frente à média histórica.
+- **Alertas via Mensageria:** eventos publicados no **RabbitMQ** para envio assíncrono de **e-mails** e **notificações push gratuitas** via **`ntfy`**.
+
+## Lojas Prioritárias
+
+- **Marketplaces:** Amazon Brasil, Mercado Livre
+- **Lojas Nacionais / Casas de Perfumaria:** Natura, O Boticário, Granado, Nuancielo, In The Box
+
+## Stack Tecnológica
+
+- **Backend:** Python 3.12+, `uv`, FastAPI, SQLAlchemy 2.0 (async), Alembic, Pydantic v2
+- **Scraping & Matching:** `httpx`, `selectolax`, `JSON-LD`, `rapidfuzz`, `Playwright` (fallback)
+- **Banco de Dados & Recomendações:** PostgreSQL 16 (`pgvector/pgvector:pg16` com `vector`, `pg_trgm` e `unaccent`) + `fastembed` (ONNX CPU multilíngue) + re-ranking por oportunidade de preço
+- **Mensageria & Notificações:** RabbitMQ + `FastStream`, `aiosmtplib` + Jinja2 (Mailpit em dev), `ntfy` (push gratuito via `httpx`)
+- **Frontend:** React, Vite, TypeScript (npm), Tailwind CSS v4, shadcn/ui, Recharts, TanStack Query, `openapi-typescript`
+- **Infraestrutura:** Monorepo monolítico modular preparado para desenvolvimento local e deploy 24/7 em VPS via Docker Compose
+
+Para detalhes completos de arquitetura, topologia de filas, estratégia de conectores e modelagem do banco de dados, consulte [docs/architecture.md](docs/architecture.md).
+
+## Roadmap Inicial
+
+1. [x] Definição da stack, arquitetura e modelagem de dados (`docs/architecture.md`)
+2. [x] Scaffold do monorepo (`backend/`, `frontend/`, `docker-compose.yml` com PostgreSQL + pgvector + RabbitMQ + Mailpit)
+3. [ ] Schema inicial (Alembic) + scripts de seed do catálogo (dataset Fragrantica + marcas BR/contratipos)
+4. [ ] Pipeline de normalização de variantes + primeiros conectores de lojas com testes em fixtures
+5. [ ] Workers RabbitMQ (coleta da watchlist + alertas por e-mail e push)
+6. [ ] Motor de recomendações (`pgvector` + embeddings + perfil olfativo + re-ranking de preço)
+7. [ ] Interface React (busca, detalhe com gráfico Recharts de histórico, watchlist, recomendações e preferências de alertas)
+
+## Licença
+
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE) para mais informações.
