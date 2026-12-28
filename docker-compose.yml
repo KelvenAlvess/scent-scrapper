@@ -77,6 +77,8 @@ services:
       NTFY_BASE_URL: ${NTFY_BASE_URL:-https://ntfy.sh}
       NTFY_TOPIC: ${NTFY_TOPIC:-scent-scrapper-dev-alerts}
       NTFY_TOKEN: ${NTFY_TOKEN:-}
+      ALERT_COOLDOWN_HOURS: ${ALERT_COOLDOWN_HOURS:-24}
+      SCHEDULER_INTERVAL_MINUTES: ${SCHEDULER_INTERVAL_MINUTES:-360}
       MERCADOLIVRE_ACCESS_TOKEN: ${MERCADOLIVRE_ACCESS_TOKEN:-}
       FRONTEND_DIST_DIR: /app/frontend/dist
     healthcheck:
@@ -91,6 +93,58 @@ services:
       timeout: 5s
       start_period: 20s
       retries: 5
+
+  worker:
+    image: scent-scrapper-app:latest
+    container_name: scent-scrapper-worker
+    restart: unless-stopped
+    command: ["python", "-X", "utf8", "-m", "app.workers.app"]
+    healthcheck:
+      disable: true
+    depends_on:
+      app:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-scent}:${POSTGRES_PASSWORD:-scent_dev_password}@db:5432/${POSTGRES_DB:-scent_scrapper}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-scent}:${RABBITMQ_PASSWORD:-scent_dev_password}@rabbitmq:5672/
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SMTP_FROM: ${SMTP_FROM:-alerts@scent-scrapper.local}
+      ALERT_EMAIL_TO: ${ALERT_EMAIL_TO:-user@scent-scrapper.local}
+      NTFY_BASE_URL: ${NTFY_BASE_URL:-https://ntfy.sh}
+      NTFY_TOPIC: ${NTFY_TOPIC:-scent-scrapper-dev-alerts}
+      NTFY_TOKEN: ${NTFY_TOKEN:-}
+      ALERT_COOLDOWN_HOURS: ${ALERT_COOLDOWN_HOURS:-24}
+      MERCADOLIVRE_ACCESS_TOKEN: ${MERCADOLIVRE_ACCESS_TOKEN:-}
+
+  scheduler:
+    image: scent-scrapper-app:latest
+    container_name: scent-scrapper-scheduler
+    restart: unless-stopped
+    command: ["python", "-X", "utf8", "-m", "app.scheduler"]
+    healthcheck:
+      disable: true
+    depends_on:
+      app:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-scent}:${POSTGRES_PASSWORD:-scent_dev_password}@db:5432/${POSTGRES_DB:-scent_scrapper}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-scent}:${RABBITMQ_PASSWORD:-scent_dev_password}@rabbitmq:5672/
+      SCHEDULER_INTERVAL_MINUTES: ${SCHEDULER_INTERVAL_MINUTES:-360}
 
 volumes:
   postgres_data:

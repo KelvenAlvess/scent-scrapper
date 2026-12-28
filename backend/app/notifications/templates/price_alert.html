@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{ headline }}</title>
+  </head>
+  <body style="margin:0;padding:24px;background:#f7f5f2;font-family:Arial,Helvetica,sans-serif;color:#221f1c;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e6e1d9;border-radius:12px;overflow:hidden;">
+      <tr>
+        <td style="padding:20px 24px;background:#443428;color:#ffffff;">
+          <p style="margin:0;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.85;">Scent Scrapper • Alerta de Preço</p>
+          <h1 style="margin:8px 0 0;font-size:20px;line-height:1.3;">{{ headline }}</h1>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:24px;">
+          <p style="margin:0 0 8px;font-size:16px;font-weight:700;">{{ event.brand_name }} — {{ event.perfume_name }} ({{ event.volume_ml }}ml)</p>
+          <p style="margin:0 0 20px;font-size:14px;color:#625951;">Loja: <strong>{{ event.store_name }}</strong></p>
+
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f9f7f4;border-radius:8px;padding:16px;margin-bottom:20px;">
+            <tr>
+              <td style="padding:4px 0;font-size:13px;color:#625951;">Preço atual à vista</td>
+              <td align="right" style="padding:4px 0;font-size:20px;font-weight:700;color:#146c43;">{{ price_brl }}</td>
+            </tr>
+            {% if target_brl %}
+            <tr>
+              <td style="padding:4px 0;font-size:13px;color:#625951;">Seu preço-alvo</td>
+              <td align="right" style="padding:4px 0;font-size:14px;font-weight:600;">{{ target_brl }}</td>
+            </tr>
+            {% endif %}
+            {% if atl_brl %}
+            <tr>
+              <td style="padding:4px 0;font-size:13px;color:#625951;">Mínima histórica anterior</td>
+              <td align="right" style="padding:4px 0;font-size:14px;font-weight:600;">{{ atl_brl }}</td>
+            </tr>
+            {% endif %}
+            {% if avg_brl %}
+            <tr>
+              <td style="padding:4px 0;font-size:13px;color:#625951;">Média (90 dias)</td>
+              <td align="right" style="padding:4px 0;font-size:14px;font-weight:600;">{{ avg_brl }}</td>
+            </tr>
+            {% endif %}
+          </table>
+
+          <p style="margin:0;">
+            <a href="{{ event.url }}" style="display:inline-block;padding:12px 20px;background:#443428;color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Ver oferta na loja</a>
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:14px 24px;border-top:1px solid #e6e1d9;font-size:12px;color:#786f66;">
+          Você recebeu este alerta porque este perfume está monitorado na sua Watchlist do Scent Scrapper.
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

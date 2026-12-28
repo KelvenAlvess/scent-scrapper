@@ -1,6 +1,12 @@
 #!/bin/sh
 set -eu
 
+# If an explicit command is supplied (e.g., worker or scheduler), execute it directly
+# so migrations and seeds only run once in the primary app container.
+if [ "$#" -gt 0 ]; then
+  exec "$@"
+fi
+
 echo "[entrypoint] Running database migrations..."
 alembic upgrade head
 
