@@ -2,7 +2,7 @@
 
 Buscador de preços de perfumes com foco em **histórico de preços ao longo do tempo**, comparação entre lojas e alertas automáticos de queda de preço.
 
-> **Status do projeto:** Etapa 1 concluída (infraestrutura Docker, backend FastAPI e frontend React + Tailwind inicializados).
+> **Status do projeto:** Etapas 1 e 2 concluídas (infraestrutura Docker, schema PostgreSQL+pgvector com Alembic, seeds de lojas/BR/Fragrantica e API de busca fuzzy do catálogo).
 
 ## Como Rodar Localmente
 
@@ -14,10 +14,13 @@ Buscador de preços de perfumes com foco em **histórico de preços ao longo do 
    - RabbitMQ Management UI: http://localhost:15672
    - Mailpit Web UI (e-mails de teste): http://localhost:8025
 
-2. **Subir o backend (FastAPI):**
+2. **Subir o backend (FastAPI), aplicar migrações e popular o catálogo:**
    ```bash
    cd backend
    uv sync
+   uv run alembic upgrade head
+   uv run python -X utf8 -m app.seeds.cli all
+   uv run python -X utf8 -m app.seeds.cli fragrantica --csv ../data/seeds/sample_fragrantica.csv
    uv run uvicorn app.main:app --reload
    ```
    - Swagger UI: http://127.0.0.1:8000/docs
@@ -61,7 +64,7 @@ Para detalhes completos de arquitetura, topologia de filas, estratégia de conec
 
 1. [x] Definição da stack, arquitetura e modelagem de dados (`docs/architecture.md`)
 2. [x] Scaffold do monorepo (`backend/`, `frontend/`, `docker-compose.yml` com PostgreSQL + pgvector + RabbitMQ + Mailpit)
-3. [ ] Schema inicial (Alembic) + scripts de seed do catálogo (dataset Fragrantica + marcas BR/contratipos)
+3. [x] Schema inicial (Alembic) + scripts de seed do catálogo (dataset Fragrantica + marcas BR/contratipos) + API de busca fuzzy
 4. [ ] Pipeline de normalização de variantes + primeiros conectores de lojas com testes em fixtures
 5. [ ] Workers RabbitMQ (coleta da watchlist + alertas por e-mail e push)
 6. [ ] Motor de recomendações (`pgvector` + embeddings + perfil olfativo + re-ranking de preço)
