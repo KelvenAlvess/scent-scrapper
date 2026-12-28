@@ -41,8 +41,8 @@ export function AppShell({ children }: AppShellProps) {
             </span>
           </Link>
 
-          <nav aria-label="Principal">
-            <ul className="flex items-center gap-1">
+          <nav aria-label="Principal" className="max-w-full overflow-x-auto">
+            <ul className="flex items-center gap-0.5 sm:gap-1">
               {NAV_ITEMS.map(({ to, label, icon: Icon, matchPrefix }) => {
                 const isActive =
                   to === "/"
@@ -54,13 +54,13 @@ export function AppShell({ children }: AppShellProps) {
                       to={to}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "inline-flex min-h-14 items-center gap-1.5 border-b-2 px-3 text-sm font-medium transition-colors sm:px-4",
+                        "inline-flex min-h-14 items-center gap-1.5 border-b-2 px-2.5 text-xs font-medium whitespace-nowrap transition-colors sm:px-4 sm:text-sm",
                         isActive
                           ? "border-primary font-semibold text-foreground"
                           : "border-transparent text-muted-foreground hover:text-foreground",
                       )}
                     >
-                      <Icon className="h-4 w-4" aria-hidden="true" />
+                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{label}</span>
                     </Link>
                   </li>
@@ -71,7 +71,7 @@ export function AppShell({ children }: AppShellProps) {
         </div>
       </header>
 
-      <main id="main-content" className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-7xl px-4 py-8 sm:px-6 focus:outline-none">
         {children}
       </main>
     </div>

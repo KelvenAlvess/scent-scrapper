@@ -420,7 +420,9 @@ export function PerfumeDetailPage() {
                   <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                     {rel.direction === "incoming" && rel.relation_type === "inspired_by"
                       ? "Possui contratipo"
-                      : formatRelationType(rel.relation_type)}
+                      : rel.direction === "incoming" && rel.relation_type === "flanker_of"
+                        ? "Possui flanker"
+                        : formatRelationType(rel.relation_type)}
                   </p>
                   <Link
                     to={`/perfumes/${rel.related_perfume_id}`}
