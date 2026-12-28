@@ -29,6 +29,7 @@ npm-debug.log*
 data/raw/
 data/cache/
 *.csv
+!data/seeds/sample_fragrantica.csv
 *.parquet
 *.sqlite
 *.db

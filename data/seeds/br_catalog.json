@@ -1,0 +1,518 @@
+[
+  {
+    "brand": "Dior",
+    "country": "France",
+    "name": "Sauvage",
+    "concentration": "EDP",
+    "release_year": 2018,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Bergamota"],
+      "heart": ["Pimenta de Sichuan", "Lavanda", "Anis Estrelado", "Noz-moscada"],
+      "base": ["Ambroxan", "Baunilha"]
+    },
+    "accords": ["fresh spicy", "amber", "aromatic", "citrus", "vanilla"],
+    "variants": [60, 100, 200],
+    "relations": []
+  },
+  {
+    "brand": "Dior",
+    "country": "France",
+    "name": "Sauvage",
+    "concentration": "EDT",
+    "release_year": 2015,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Bergamota da Calábria", "Pimenta"],
+      "heart": ["Pimenta de Sichuan", "Lavanda", "Pimenta Rosa", "Vetiver", "Patchouli", "Gerânio", "Elemi"],
+      "base": ["Ambroxan", "Cedro", "Ládano"]
+    },
+    "accords": ["fresh spicy", "amber", "citrus", "aromatic", "woody"],
+    "variants": [60, 100, 200],
+    "relations": [
+      { "target_brand": "Dior", "target_name": "Sauvage", "target_concentration": "EDP", "type": "flanker_of" }
+    ]
+  },
+  {
+    "brand": "Chanel",
+    "country": "France",
+    "name": "Bleu de Chanel",
+    "concentration": "EDP",
+    "release_year": 2014,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Toranja", "Limão", "Hortelã", "Pimenta Rosa", "Bergamota"],
+      "heart": ["Gengibre", "Noz-moscada", "Jasmim", "Melão"],
+      "base": ["Incenso", "Âmbar", "Cedro", "Sândalo", "Patchouli", "Almíscar Branco"]
+    },
+    "accords": ["citrus", "amber", "woody", "warm spicy", "aromatic"],
+    "variants": [50, 100, 150],
+    "relations": []
+  },
+  {
+    "brand": "Creed",
+    "country": "France",
+    "name": "Aventus",
+    "concentration": "EDP",
+    "release_year": 2010,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Abacaxi", "Bergamota", "Groselha Preta", "Maçã"],
+      "heart": ["Vidoeiro", "Patchouli", "Jasmim Marroquino", "Rosa"],
+      "base": ["Almíscar", "Musgo de Carvalho", "Ambergris", "Baunilha"]
+    },
+    "accords": ["fruity", "sweet", "smoky", "woody", "citrus"],
+    "variants": [50, 100],
+    "relations": []
+  },
+  {
+    "brand": "Yves Saint Laurent",
+    "country": "France",
+    "name": "Y",
+    "concentration": "EDP",
+    "release_year": 2018,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Maçã", "Gengibre", "Bergamota"],
+      "heart": ["Sálvia", "Bagas de Zimbro", "Gerânio"],
+      "base": ["Madeira de Âmbar", "Fava Tonka", "Cedro", "Vetiver", "Olíbano"]
+    },
+    "accords": ["aromatic", "fruity", "sweet", "amber", "fresh spicy"],
+    "variants": [60, 100],
+    "relations": []
+  },
+  {
+    "brand": "Jean Paul Gaultier",
+    "country": "France",
+    "name": "Le Male Le Parfum",
+    "concentration": "Parfum",
+    "release_year": 2020,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Cardamomo"],
+      "heart": ["Lavanda", "Íris"],
+      "base": ["Baunilha", "Notas Orientais", "Notas Amadeiradas"]
+    },
+    "accords": ["warm spicy", "vanilla", "lavender", "amber", "powdery"],
+    "variants": [75, 125, 200],
+    "relations": []
+  },
+  {
+    "brand": "Giorgio Armani",
+    "country": "Italy",
+    "name": "Acqua di Giò",
+    "concentration": "Parfum",
+    "release_year": 2023,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Notas Marinhas", "Bergamota"],
+      "heart": ["Alecrim", "Sálvia Esclaréia", "Gerânio"],
+      "base": ["Olíbano", "Patchouli"]
+    },
+    "accords": ["aromatic", "marine", "fresh spicy", "amber", "citrus"],
+    "variants": [75, 125],
+    "relations": []
+  },
+  {
+    "brand": "Versace",
+    "country": "Italy",
+    "name": "Pour Homme",
+    "concentration": "EDT",
+    "release_year": 2008,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Limão", "Bergamota", "Néroli", "Rosa de Maio"],
+      "heart": ["Jacinto", "Cedro", "Sálvia Esclaréia", "Gerânio"],
+      "base": ["Fava Tonka", "Almíscar", "Âmbar"]
+    },
+    "accords": ["citrus", "aromatic", "floral", "fresh spicy", "musky"],
+    "variants": [50, 100, 200],
+    "relations": []
+  },
+  {
+    "brand": "Lattafa",
+    "country": "United Arab Emirates",
+    "name": "Khamrah",
+    "concentration": "EDP",
+    "release_year": 2022,
+    "gender": "unisex",
+    "notes": {
+      "top": ["Canela", "Noz-moscada", "Bergamota"],
+      "heart": ["Tâmaras", "Pralinê", "Tuberosa", "Mahonial"],
+      "base": ["Baunilha", "Fava Tonka", "Amberwood", "Benjoim", "Mirra", "Akigalawood"]
+    },
+    "accords": ["sweet", "warm spicy", "vanilla", "amber", "cinnamon"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "Lattafa",
+    "country": "United Arab Emirates",
+    "name": "Asad",
+    "concentration": "EDP",
+    "release_year": 2021,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Pimenta Preta", "Tabaco", "Abacaxi"],
+      "heart": ["Patchouli", "Café", "Íris"],
+      "base": ["Baunilha", "Âmbar", "Madeira Seca", "Benjoim", "Ládano"]
+    },
+    "accords": ["warm spicy", "amber", "vanilla", "fresh spicy", "woody"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "Armaf",
+    "country": "United Arab Emirates",
+    "name": "Club de Nuit Intense Man",
+    "concentration": "EDT",
+    "release_year": 2015,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Limão", "Abacaxi", "Bergamota", "Groselha Preta", "Maçã"],
+      "heart": ["Vidoeiro", "Jasmim", "Rosa"],
+      "base": ["Almíscar", "Ambergris", "Patchouli", "Baunilha"]
+    },
+    "accords": ["citrus", "fruity", "smoky", "woody", "leather"],
+    "variants": [105, 200],
+    "relations": [
+      { "target_brand": "Creed", "target_name": "Aventus", "target_concentration": "EDP", "type": "inspired_by" }
+    ]
+  },
+  {
+    "brand": "Natura",
+    "country": "Brazil",
+    "name": "Essencial Oud",
+    "concentration": "EDP",
+    "release_year": 2017,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Cardamomo", "Açafrão", "Bergamota", "Elemi"],
+      "heart": ["Canela", "Gerânio", "Pralinê", "Bálsamo de Gurjum", "Cypriol"],
+      "base": ["Oud", "Copaíba", "Sândalo", "Cedro", "Âmbar", "Almíscar", "Baunilha"]
+    },
+    "accords": ["woody", "oud", "warm spicy", "amber", "balsamic"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "Natura",
+    "country": "Brazil",
+    "name": "Homem Sagaz",
+    "concentration": "EDP",
+    "release_year": 2019,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Tangerina", "Cipreste", "Sálvia", "Pimenta Preta", "Erva-cidreira"],
+      "heart": ["Ameixa", "Pimenta Preta", "Noz-moscada"],
+      "base": ["Fava Tonka", "Sândalo", "Baunilha", "Âmbar", "Cedro"]
+    },
+    "accords": ["warm spicy", "sweet", "vanilla", "fruity", "woody"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "Natura",
+    "country": "Brazil",
+    "name": "Kaiak Aero",
+    "concentration": "Deo Colônia",
+    "release_year": 2018,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Ruibarbo", "Zimbro", "Cardamomo"],
+      "heart": ["Notas Aquáticas", "Gerânio", "Lavanda"],
+      "base": ["Cedro", "Âmbar", "Almíscar"]
+    },
+    "accords": ["aromatic", "aquatic", "fresh spicy", "green", "woody"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "Natura",
+    "country": "Brazil",
+    "name": "Luna Absoluta",
+    "concentration": "Deo Colônia",
+    "release_year": 2020,
+    "gender": "feminine",
+    "notes": {
+      "top": ["Framboesa", "Romã", "Pera", "Bergamota"],
+      "heart": ["Orquídea Negra", "Rosa", "Folha de Violeta", "Jasmim"],
+      "base": ["Patchouli", "Baunilha", "Cashmeran", "Notas Doces"]
+    },
+    "accords": ["fruity", "sweet", "floral", "patchouli", "woody"],
+    "variants": [75],
+    "relations": []
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Malbec",
+    "concentration": "Deo Colônia",
+    "release_year": 2004,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Incenso", "Pimenta", "Cedro", "Limão", "Groselha Preta", "Folha de Violeta"],
+      "heart": ["Uva", "Patchouli", "Cedro"],
+      "base": ["Musgo de Carvalho", "Âmbar", "Benjoim", "Almíscar", "Sândalo", "Madeira Guaiac"]
+    },
+    "accords": ["woody", "warm spicy", "amber", "earthy", "fruity"],
+    "variants": [50, 100],
+    "relations": []
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Malbec Noir",
+    "concentration": "Deo Colônia",
+    "release_year": 2015,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Tangerina", "Bergamota", "Laranja", "Pimenta Rosa", "Notas Aquáticas"],
+      "heart": ["Pinot Noir", "Lavanda", "Ameixa", "Pimenta"],
+      "base": ["Sândalo", "Vetiver", "Patchouli", "Ládano", "Fava Tonka", "Âmbar"]
+    },
+    "accords": ["fruity", "woody", "amber", "warm spicy", "citrus"],
+    "variants": [100],
+    "relations": [
+      { "target_brand": "O Boticário", "target_name": "Malbec", "target_concentration": "Deo Colônia", "type": "flanker_of" }
+    ]
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Zaad",
+    "concentration": "EDP",
+    "release_year": 2006,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Bergamota", "Zimbro", "Sementes de Coentro", "Notas Verdes"],
+      "heart": ["Cedro", "Noz-moscada", "Orquídea", "Patchouli", "Cravo"],
+      "base": ["Âmbar", "Sândalo", "Almíscar", "Musgo de Carvalho"]
+    },
+    "accords": ["woody", "aromatic", "fresh spicy", "citrus", "powdery"],
+    "variants": [95],
+    "relations": []
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Lily",
+    "concentration": "EDP",
+    "release_year": 2006,
+    "gender": "feminine",
+    "notes": {
+      "top": ["Damasco", "Pera", "Pêssego", "Pimenta Rosa", "Tangerina"],
+      "heart": ["Lírio", "Jasmim", "Gardênia", "Narciso", "Íris", "Rosa", "Violeta"],
+      "base": ["Baunilha", "Âmbar", "Sândalo", "Almíscar", "Patchouli", "Musgo"]
+    },
+    "accords": ["white floral", "powdery", "floral", "fruity", "sweet"],
+    "variants": [30, 75],
+    "relations": []
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Coffee Man",
+    "concentration": "Deo Colônia",
+    "release_year": 2009,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Bergamota", "Pimenta", "Cardamomo", "Folha de Violeta"],
+      "heart": ["Café", "Íris", "Couro", "Tabaco", "Noz-moscada"],
+      "base": ["Âmbar", "Cedro", "Patchouli", "Sândalo"]
+    },
+    "accords": ["warm spicy", "coffee", "amber", "woody", "leather"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "Granado",
+    "country": "Brazil",
+    "name": "Boemia",
+    "concentration": "EDP",
+    "release_year": 2019,
+    "gender": "unisex",
+    "notes": {
+      "top": ["Pimenta Preta", "Limão", "Noz-moscada"],
+      "heart": ["Gerânio", "Olíbano", "Cedro"],
+      "base": ["Tabaco", "Sândalo", "Couro", "Ládano", "Fava Tonka"]
+    },
+    "accords": ["amber", "warm spicy", "tobacco", "woody", "fresh spicy"],
+    "variants": [75],
+    "relations": []
+  },
+  {
+    "brand": "Granado",
+    "country": "Brazil",
+    "name": "Fervo Intenso",
+    "concentration": "EDP",
+    "release_year": 2023,
+    "gender": "unisex",
+    "notes": {
+      "top": ["Limão", "Bergamota", "Toranja"],
+      "heart": ["Cachaça", "Íris", "Pele de Pêssego"],
+      "base": ["Sândalo", "Vetiver", "Cedro", "Mirra", "Benjoim", "Cacau"]
+    },
+    "accords": ["woody", "amber", "warm spicy", "citrus", "sweet"],
+    "variants": [75],
+    "relations": []
+  },
+  {
+    "brand": "Granado",
+    "country": "Brazil",
+    "name": "Bossa",
+    "concentration": "EDT",
+    "release_year": 2020,
+    "gender": "unisex",
+    "notes": {
+      "top": ["Limão", "Tangerina", "Petitgrain"],
+      "heart": ["Notas Marinhas", "Coco", "Flor de Tiaré", "Frangipani"],
+      "base": ["Almíscar", "Cashmeran", "Notas Solares"]
+    },
+    "accords": ["coconut", "citrus", "white floral", "marine", "sweet"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "Granado",
+    "country": "Brazil",
+    "name": "Infusão Botânica",
+    "concentration": "EDT",
+    "release_year": 2021,
+    "gender": "unisex",
+    "notes": {
+      "top": ["Coentro", "Tangerina", "Lavanda"],
+      "heart": ["Erva-mate", "Peônia", "Magnólia"],
+      "base": ["Almíscar", "Musgo", "Notas Amadeiradas"]
+    },
+    "accords": ["aromatic", "green", "fresh spicy", "citrus", "floral"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "Nuancielo",
+    "country": "Brazil",
+    "name": "Hills",
+    "concentration": "EDP",
+    "release_year": 2019,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Abacaxi", "Bergamota", "Groselha Preta", "Maçã"],
+      "heart": ["Vidoeiro", "Patchouli", "Jasmim", "Rosa"],
+      "base": ["Almíscar", "Musgo de Carvalho", "Ambergris", "Baunilha"]
+    },
+    "accords": ["fruity", "smoky", "woody", "citrus", "musky"],
+    "variants": [50, 100],
+    "relations": [
+      { "target_brand": "Creed", "target_name": "Aventus", "target_concentration": "EDP", "type": "inspired_by" }
+    ]
+  },
+  {
+    "brand": "Nuancielo",
+    "country": "Brazil",
+    "name": "Wild",
+    "concentration": "EDP",
+    "release_year": 2019,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Bergamota", "Pimenta"],
+      "heart": ["Pimenta de Sichuan", "Lavanda", "Noz-moscada", "Anis Estrelado"],
+      "base": ["Ambroxan", "Baunilha"]
+    },
+    "accords": ["fresh spicy", "amber", "aromatic", "citrus", "vanilla"],
+    "variants": [50, 100],
+    "relations": [
+      { "target_brand": "Dior", "target_name": "Sauvage", "target_concentration": "EDP", "type": "inspired_by" }
+    ]
+  },
+  {
+    "brand": "Nuancielo",
+    "country": "Brazil",
+    "name": "Alpha",
+    "concentration": "EDP",
+    "release_year": 2020,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Toranja", "Limão", "Hortelã", "Pimenta Rosa"],
+      "heart": ["Gengibre", "Noz-moscada", "Jasmim"],
+      "base": ["Incenso", "Âmbar", "Cedro", "Sândalo", "Patchouli"]
+    },
+    "accords": ["citrus", "woody", "amber", "warm spicy", "aromatic"],
+    "variants": [50, 100],
+    "relations": [
+      { "target_brand": "Chanel", "target_name": "Bleu de Chanel", "target_concentration": "EDP", "type": "inspired_by" }
+    ]
+  },
+  {
+    "brand": "In The Box",
+    "country": "Brazil",
+    "name": "Envoy",
+    "concentration": "EDP",
+    "release_year": 2020,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Toranja", "Limão", "Hortelã", "Bergamota"],
+      "heart": ["Gengibre", "Noz-moscada", "Jasmim", "Melão"],
+      "base": ["Incenso", "Âmbar", "Sândalo", "Cedro", "Patchouli"]
+    },
+    "accords": ["citrus", "amber", "woody", "warm spicy", "aromatic"],
+    "variants": [50, 100],
+    "relations": [
+      { "target_brand": "Chanel", "target_name": "Bleu de Chanel", "target_concentration": "EDP", "type": "inspired_by" }
+    ]
+  },
+  {
+    "brand": "In The Box",
+    "country": "Brazil",
+    "name": "Versus Pour Homme",
+    "concentration": "EDT",
+    "release_year": 2019,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Limão", "Bergamota", "Néroli"],
+      "heart": ["Jacinto", "Cedro", "Sálvia Esclaréia", "Gerânio"],
+      "base": ["Fava Tonka", "Almíscar", "Âmbar"]
+    },
+    "accords": ["citrus", "aromatic", "floral", "fresh spicy", "musky"],
+    "variants": [50, 100],
+    "relations": [
+      { "target_brand": "Versace", "target_name": "Pour Homme", "target_concentration": "EDT", "type": "inspired_by" }
+    ]
+  },
+  {
+    "brand": "In The Box",
+    "country": "Brazil",
+    "name": "Lord Town",
+    "concentration": "EDP",
+    "release_year": 2020,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Abacaxi", "Bergamota", "Groselha Preta", "Maçã"],
+      "heart": ["Vidoeiro", "Patchouli", "Jasmim", "Rosa"],
+      "base": ["Almíscar", "Musgo de Carvalho", "Ambergris", "Baunilha"]
+    },
+    "accords": ["fruity", "smoky", "woody", "sweet", "citrus"],
+    "variants": [50, 100],
+    "relations": [
+      { "target_brand": "Creed", "target_name": "Aventus", "target_concentration": "EDP", "type": "inspired_by" }
+    ]
+  },
+  {
+    "brand": "In The Box",
+    "country": "Brazil",
+    "name": "Makathen",
+    "concentration": "EDP",
+    "release_year": 2021,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Bergamota", "Pimenta"],
+      "heart": ["Pimenta de Sichuan", "Lavanda", "Anis Estrelado", "Noz-moscada"],
+      "base": ["Ambroxan", "Baunilha"]
+    },
+    "accords": ["fresh spicy", "amber", "aromatic", "vanilla", "citrus"],
+    "variants": [50, 100],
+    "relations": [
+      { "target_brand": "Dior", "target_name": "Sauvage", "target_concentration": "EDP", "type": "inspired_by" }
+    ]
+  }
+]
