@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.database import async_session_factory, dispose_engine
-from app.models.catalog import Perfume
+from app.models.catalog import Brand, Perfume
 from app.recommendations.encoder import (
     EmbeddingProvider,
     build_olfactory_document,
@@ -20,10 +20,18 @@ async def generate_perfume_embeddings(
     *,
     batch_size: int = 64,
     force: bool = False,
+    brand_slugs: list[str] | None = None,
+    limit: int | None = None,
 ) -> dict[str, int]:
     stmt = select(Perfume).options(selectinload(Perfume.brand))
     if not force:
         stmt = stmt.where(Perfume.olfactory_embedding.is_(None))
+    if brand_slugs:
+        normalized = [slug.strip().lower() for slug in brand_slugs if slug.strip()]
+        if normalized:
+            stmt = stmt.join(Brand, Perfume.brand_id == Brand.id).where(Brand.slug.in_(normalized))
+    if limit is not None and limit > 0:
+        stmt = stmt.limit(limit)
 
     perfumes = list((await session.scalars(stmt)).all())
     if not perfumes:
@@ -47,6 +55,11 @@ async def generate_perfume_embeddings(
 
 async def _run(args: argparse.Namespace) -> None:
     embedder = get_default_embedder()
+    brand_slugs = (
+        [s.strip() for s in args.brands.split(",") if s.strip()]
+        if args.brands
+        else None
+    )
     try:
         async with async_session_factory() as session:
             stats = await generate_perfume_embeddings(
@@ -54,6 +67,8 @@ async def _run(args: argparse.Namespace) -> None:
                 embedder,
                 batch_size=args.batch_size,
                 force=args.force,
+                brand_slugs=brand_slugs,
+                limit=args.limit,
             )
             print(f"[generate-embeddings] {stats}")
     finally:
@@ -70,6 +85,12 @@ def main() -> None:
     )
     gen.add_argument("--batch-size", type=int, default=64)
     gen.add_argument("--force", action="store_true")
+    gen.add_argument(
+        "--brands",
+        default=None,
+        help="Lista separada por vírgula de slugs de marca (ex: natura,o-boticario,dior)",
+    )
+    gen.add_argument("--limit", type=int, default=None, help="Limite opcional de perfumes")
 
     args = parser.parse_args()
     asyncio.run(_run(args))

@@ -39,7 +39,22 @@ uv run python -X utf8 -m app.seeds.cli import-feed \
   --store-url "https://www.epocacosmeticos.com.br"
 ```
 
-## 4. Dataset completo do Fragrantica (Kaggle)
+## 4. Datasets Públicos do Hugging Face (60.000+ perfumes, sem login)
+
+Baixa e importa em lotes os catálogos públicos `parfumo` (42.095 perfumes com pirâmide completa e acordes) e `doevent` (26.467 perfumes, licença MIT, com ~924 Natura e ~101 Eudora), usando `ON CONFLICT DO NOTHING` para preservar os dados curados em PT-BR e criando variantes padrão de `100 ml`:
+
+```bash
+cd backend
+uv run python -X utf8 -m app.seeds.cli import-public --source all --batch-size 1000
+```
+
+Para gerar embeddings prioritários (marcas BR + casas referência) rapidamente:
+```bash
+docker compose exec app python -X utf8 -m app.recommendations.cli generate-embeddings \
+  --brands natura,o-boticario,granado,phebo,eudora,mahogany,nuancielo,in-the-box,dior,chanel,creed,yves-saint-laurent,giorgio-armani,jean-paul-gaultier,versace,lattafa,armaf,tom-ford,parfums-de-marly
+```
+
+## 5. Dataset completo do Fragrantica (Kaggle)
 
 1. Baixe um dataset CSV do Fragrantica no Kaggle (por exemplo, `fra_cleaned.csv`, ~24k+ perfumes).
 2. Salve o arquivo em `data/raw/` (diretório ignorado pelo Git).

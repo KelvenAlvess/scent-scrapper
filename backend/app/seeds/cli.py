@@ -7,6 +7,7 @@ from app.core.database import async_session_factory, dispose_engine
 from app.seeds.affiliate_feed import import_affiliate_feed
 from app.seeds.br_catalog import seed_br_catalog
 from app.seeds.fragrantica import import_fragrantica_csv
+from app.seeds.public_datasets import import_public_datasets
 from app.seeds.store_sync import sync_store_catalog
 from app.seeds.stores import seed_stores
 
@@ -62,6 +63,18 @@ async def _run(args: argparse.Namespace) -> None:
                     limit=args.limit,
                 )
                 print(f"[import-feed] {stats}")
+
+            if args.command == "import-public":
+                raw_dir = Path(args.raw_dir) if args.raw_dir else None
+                results = await import_public_datasets(
+                    session,
+                    source=args.source,
+                    raw_dir=raw_dir,
+                    redownload=args.redownload,
+                    batch_size=args.batch_size,
+                    limit=args.limit,
+                )
+                print(f"[import-public] {results}")
 
             await session.commit()
     finally:
@@ -140,6 +153,21 @@ def main() -> None:
         help="Cria perfumes novos quando não houver match no catálogo",
     )
     feed_parser.add_argument("--limit", type=int, default=None, help="Limite opcional de linhas")
+
+    pub_parser = subparsers.add_parser(
+        "import-public",
+        help="Baixa e importa datasets públicos do Hugging Face (Parfumo 42k + doevent 26k)",
+    )
+    pub_parser.add_argument(
+        "--source",
+        choices=("all", "parfumo", "doevent"),
+        default="all",
+        help="Dataset público a importar",
+    )
+    pub_parser.add_argument("--raw-dir", default=None, help="Diretório para cache local")
+    pub_parser.add_argument("--redownload", action="store_true", help="Força novo download")
+    pub_parser.add_argument("--batch-size", type=int, default=1000, help="Tamanho do lote")
+    pub_parser.add_argument("--limit", type=int, default=None, help="Limite opcional de linhas")
 
     all_parser = subparsers.add_parser("all", help="Executa seed de lojas + catálogo BR")
     all_parser.add_argument("--json", help="Caminho alternativo para br_catalog.json")

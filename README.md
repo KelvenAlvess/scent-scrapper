@@ -34,6 +34,14 @@ docker compose exec app python -X utf8 -m app.seeds.cli sync-store --store all
 docker compose exec app python -X utf8 -m app.recommendations.cli generate-embeddings
 ```
 
+Para expandir para **55k–60k+ perfumes** (Parfumo + doevent via Hugging Face, sem login) e gerar embeddings prioritários:
+```bash
+cd backend
+uv run python -X utf8 -m app.seeds.cli import-public --source all --batch-size 1000
+docker compose exec app python -X utf8 -m app.recommendations.cli generate-embeddings \
+  --brands natura,o-boticario,granado,phebo,eudora,mahogany,nuancielo,in-the-box,dior,chanel,creed,lattafa,armaf
+```
+
 Para importar um feed de afiliados (CSV/XML com EAN/GTIN, estilo Awin/Lomadee/Google Shopping) ou o dataset do Kaggle Fragrantica, veja [data/seeds/README.md](data/seeds/README.md).
 
 ### Opção 2 — Modo Desenvolvimento (Hot Reload)

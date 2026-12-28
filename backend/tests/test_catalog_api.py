@@ -70,8 +70,9 @@ async def test_search_filters_by_note_brand_concentration_and_gender(
     )
     assert filtered_resp.status_code == 200
     items = filtered_resp.json()["items"]
-    assert len(items) == 1
-    assert items[0]["name"] == "Lily"
+    assert len(items) >= 1
+    assert {"Lily", "Lily Lumière"}.issubset({i["name"] for i in items})
+    assert all(i["gender"] == "feminine" and i["concentration"] == "EDP" for i in items)
 
 
 async def test_perfume_detail_includes_relations_variants_and_latest_price(

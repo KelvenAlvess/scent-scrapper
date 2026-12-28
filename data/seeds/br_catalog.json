@@ -780,5 +780,223 @@
     "accords": ["amber", "vanilla", "sweet", "warm spicy", "powdery"],
     "variants": [75],
     "relations": []
+  },
+  {
+    "brand": "Natura",
+    "country": "Brazil",
+    "name": "Essencial Sentir",
+    "concentration": "EDP",
+    "release_year": 2024,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Bergamota", "Lavanda"],
+      "heart": ["Piper"],
+      "base": ["Sândalo", "Patchouli"]
+    },
+    "accords": ["woody", "aromatic", "warm spicy", "fresh spicy", "earthy"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "Natura",
+    "country": "Brazil",
+    "name": "Essencial Sentir Feminino",
+    "concentration": "EDP",
+    "release_year": 2024,
+    "gender": "feminine",
+    "notes": {
+      "top": ["Pera", "Framboesa"],
+      "heart": ["Tuberosa", "Jasmim Sambac", "Pataqueira"],
+      "base": ["Notas Amadeiradas", "Âmbar"]
+    },
+    "accords": ["white floral", "fruity", "sweet", "woody", "floral"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "Natura",
+    "country": "Brazil",
+    "name": "Essencial Único",
+    "concentration": "EDP",
+    "release_year": 2022,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Açafrão", "Cardamomo", "Pimenta Preta", "Ishpink", "Noz-moscada"],
+      "heart": ["Copaíba", "Cedro", "Vetiver", "Frésia"],
+      "base": ["Mirra", "Benjoim", "Baunilha", "Cumaru", "Âmbar", "Opoponax"]
+    },
+    "accords": ["amber", "warm spicy", "woody", "balsamic", "vanilla"],
+    "variants": [90],
+    "relations": []
+  },
+  {
+    "brand": "Natura",
+    "country": "Brazil",
+    "name": "Essencial Supreme",
+    "concentration": "EDP",
+    "release_year": 2019,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Canela", "Cardamomo", "Sálvia", "Bergamota"],
+      "heart": ["Íris", "Cedro", "Patchouli", "Folha de Violeta"],
+      "base": ["Cumaru", "Baunilha", "Âmbar", "Almíscar", "Sândalo"]
+    },
+    "accords": ["warm spicy", "vanilla", "woody", "amber", "powdery"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "Natura",
+    "country": "Brazil",
+    "name": "Essencial Exclusivo",
+    "concentration": "EDP",
+    "release_year": 2010,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Cardamomo", "Conhaque", "Manjericão", "Zimbro", "Maçã"],
+      "heart": ["Pimenta Rosa", "Lavanda", "Gerânio", "Artemísia"],
+      "base": ["Cedro", "Patchouli", "Vetiver", "Almíscar", "Musgo"]
+    },
+    "accords": ["aromatic", "fresh spicy", "woody", "warm spicy", "earthy"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "Natura",
+    "country": "Brazil",
+    "name": "Essencial Atrai",
+    "concentration": "EDP",
+    "release_year": 2024,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Pimenta Rosa", "Bergamota", "Cardamomo"],
+      "heart": ["Lavanda", "Cacau", "Íris"],
+      "base": ["Baunilha", "Sândalo", "Âmbar", "Fava Tonka"]
+    },
+    "accords": ["warm spicy", "sweet", "amber", "vanilla", "woody"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Malbec Vert",
+    "concentration": "Deo Colônia",
+    "release_year": 2020,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Uva", "Toranja", "Pera", "Cardamomo", "Pimenta Rosa"],
+      "heart": ["Vetiver", "Ruibarbo", "Folha de Violeta", "Uva Gelada"],
+      "base": ["Patchouli", "Âmbar", "Almíscar", "Sândalo", "Cedro"]
+    },
+    "accords": ["fruity", "aromatic", "green", "woody", "fresh spicy"],
+    "variants": [100],
+    "relations": [
+      { "target_brand": "O Boticário", "target_name": "Malbec", "target_concentration": "Deo Colônia", "type": "flanker_of" }
+    ]
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Malbec Flame",
+    "concentration": "Deo Colônia",
+    "release_year": 2020,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Bergamota", "Tomilho", "Uva"],
+      "heart": ["Pimenta Preta", "Avelã", "Folhas de Violeta", "Pimenta"],
+      "base": ["Patchouli", "Vetiver", "Madeira Guaiac", "Âmbar", "Musgo"]
+    },
+    "accords": ["woody", "warm spicy", "earthy", "amber", "nutty"],
+    "variants": [100],
+    "relations": [
+      { "target_brand": "O Boticário", "target_name": "Malbec", "target_concentration": "Deo Colônia", "type": "flanker_of" }
+    ]
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Zaad Expedition",
+    "concentration": "EDP",
+    "release_year": 2021,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Grapefruit", "Tangerina", "Notas Verdes", "Maçã"],
+      "heart": ["Gim", "Pimenta Preta", "Folha de Violeta", "Alecrim"],
+      "base": ["Vetiver de Java", "Cedro", "Patchouli", "Sândalo", "Couro"]
+    },
+    "accords": ["woody", "citrus", "aromatic", "fresh spicy", "green"],
+    "variants": [95],
+    "relations": [
+      { "target_brand": "O Boticário", "target_name": "Zaad", "target_concentration": "EDP", "type": "flanker_of" }
+    ]
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Zaad Arctic",
+    "concentration": "EDP",
+    "release_year": 2023,
+    "gender": "masculine",
+    "notes": {
+      "top": ["Notas Aquáticas", "Bergamota", "Toranja", "Pimenta Rosa"],
+      "heart": ["Cipreste", "Gerânio", "Chá Preto", "Lavanda"],
+      "base": ["Vetiver", "Cedro", "Musgo de Carvalho", "Âmbar", "Almíscar"]
+    },
+    "accords": ["aquatic", "citrus", "aromatic", "woody", "fresh spicy"],
+    "variants": [95],
+    "relations": [
+      { "target_brand": "O Boticário", "target_name": "Zaad", "target_concentration": "EDP", "type": "flanker_of" }
+    ]
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Egeo Dolce",
+    "concentration": "Deo Colônia",
+    "release_year": 2007,
+    "gender": "feminine",
+    "notes": {
+      "top": ["Sorvete", "Framboesa", "Nectarina"],
+      "heart": ["Algodão-doce", "Anis", "Violeta", "Madressilva"],
+      "base": ["Baunilha", "Fava Tonka", "Âmbar", "Almíscar", "Sândalo"]
+    },
+    "accords": ["sweet", "vanilla", "fruity", "powdery", "amber"],
+    "variants": [90],
+    "relations": []
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Coffee Woman Seduction",
+    "concentration": "Deo Colônia",
+    "release_year": 2011,
+    "gender": "feminine",
+    "notes": {
+      "top": ["Lichia", "Marmelo", "Kiwi"],
+      "heart": ["Cupcake", "Chocolate Branco", "Jasmim", "Ameixa"],
+      "base": ["Almíscar", "Raiz de Orris", "Notas Amadeiradas"]
+    },
+    "accords": ["sweet", "fruity", "vanilla", "musky", "powdery"],
+    "variants": [100],
+    "relations": []
+  },
+  {
+    "brand": "O Boticário",
+    "country": "Brazil",
+    "name": "Lily Lumière",
+    "concentration": "EDP",
+    "release_year": 2022,
+    "gender": "feminine",
+    "notes": {
+      "top": ["Bergamota", "Neroli", "Pimenta Rosa", "Mandarina"],
+      "heart": ["Lírio", "Flor de Laranjeira", "Osmanthus"],
+      "base": ["Baunilha", "Âmbar", "Sândalo", "Patchouli", "Pralinê"]
+    },
+    "accords": ["white floral", "citrus", "sweet", "vanilla", "amber"],
+    "variants": [75],
+    "relations": [
+      { "target_brand": "O Boticário", "target_name": "Lily", "target_concentration": "EDP", "type": "flanker_of" }
+    ]
   }
 ]
