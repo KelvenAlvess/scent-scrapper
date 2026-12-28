@@ -47,6 +47,7 @@ class Settings(BaseSettings):
     ntfy_topic: str = "scent-scrapper-dev-alerts"
     ntfy_token: str = ""
     alert_cooldown_hours: int = 24
+    scheduler_interval_minutes: int = Field(default=360, ge=1)
 
     # Scraping
     scraper_default_timeout_seconds: int = Field(default=15, ge=1)
