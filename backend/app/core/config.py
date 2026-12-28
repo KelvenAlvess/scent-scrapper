@@ -59,8 +59,9 @@ class Settings(BaseSettings):
     mercadolivre_access_token: str = ""
 
     # Recommendations
-    embedding_model_name: str = "intfloat/multilingual-e5-small"
+    embedding_model_name: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
     embedding_dimensions: int = 384
+    fastembed_cache_path: str = str(ROOT_DIR / "data" / "cache" / "fastembed")
 
     # Static Frontend Bundle (SPA)
     frontend_dist_dir: str = str(ROOT_DIR / "frontend" / "dist")
