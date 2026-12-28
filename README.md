@@ -2,7 +2,7 @@
 
 Buscador de preços de perfumes com foco em **histórico de preços ao longo do tempo**, comparação entre lojas e alertas automáticos de queda de preço.
 
-> **Status do projeto:** Etapas 1 e 2 concluídas (infraestrutura Docker, schema PostgreSQL+pgvector com Alembic, seeds de lojas/BR/Fragrantica e API de busca fuzzy do catálogo).
+> **Status do projeto:** Etapas 1, 2 e 3 concluídas (Docker, schema PostgreSQL+pgvector, seeds, API do catálogo, normalizador de variantes, 7 conectores de loja e busca sob demanda).
 
 ## Como Rodar Localmente
 
@@ -65,7 +65,7 @@ Para detalhes completos de arquitetura, topologia de filas, estratégia de conec
 1. [x] Definição da stack, arquitetura e modelagem de dados (`docs/architecture.md`)
 2. [x] Scaffold do monorepo (`backend/`, `frontend/`, `docker-compose.yml` com PostgreSQL + pgvector + RabbitMQ + Mailpit)
 3. [x] Schema inicial (Alembic) + scripts de seed do catálogo (dataset Fragrantica + marcas BR/contratipos) + API de busca fuzzy
-4. [ ] Pipeline de normalização de variantes + primeiros conectores de lojas com testes em fixtures
+4. [x] Pipeline de normalização de variantes + conectores das 7 lojas com testes em fixtures + busca sob demanda (`live-offers` e `/api/listings`)
 5. [ ] Workers RabbitMQ (coleta da watchlist + alertas por e-mail e push)
 6. [ ] Motor de recomendações (`pgvector` + embeddings + perfil olfativo + re-ranking de preço)
 7. [ ] Interface React (busca, detalhe com gráfico Recharts de histórico, watchlist, recomendações e preferências de alertas)
